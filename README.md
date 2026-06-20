@@ -26,6 +26,13 @@ Games can be saved and resumed, and each player has a limited thinking time for 
 
 ---
 
+## 🚧 Roadmap
+- [x] Player vs. Player mode
+- [x] Player vs. Minimax AI (Alpha‑Beta pruning)
+- [x] Save / load game state
+- [x] Time control
+- [ ] **Monte Carlo Tree Search (MCTS) AI opponent** – a new, self‑learning AI using random playouts, offering a different playstyle.
+
 ## 📁 Project Structure
 
 ```
