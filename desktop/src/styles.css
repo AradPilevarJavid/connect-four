@@ -322,6 +322,7 @@ kbd {
 }
 
 .ai-settings {
+  color-scheme: dark;
   margin-block: 18px 10px;
   text-align: left;
   color: var(--muted);
@@ -335,16 +336,21 @@ kbd {
 
 .ai-settings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(232px, 100%), 1fr));
   gap: 12px;
   margin-top: 8px;
 }
 
 .ai-settings fieldset {
+  --select-accent: var(--cyan-soft);
   min-width: 0;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 10px;
+}
+
+.ai-settings fieldset:first-child {
+  --select-accent: var(--coral-soft);
 }
 
 .ai-settings label {
@@ -354,15 +360,67 @@ kbd {
   font-size: 13px;
 }
 
-.ai-settings select {
+.ai-select {
+  position: relative;
+  display: block;
+  min-width: 0;
+  color: var(--select-accent);
+}
+
+.ai-select::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 14px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.ai-select select {
+  appearance: none;
+  display: block;
   width: 100%;
   min-width: 0;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #111b39;
+  min-height: 36px;
+  padding-block: 7px;
+  padding-inline: 10px 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background-color: var(--bg-2);
   color: var(--text);
   font: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.ai-select select:enabled:hover {
+  border-color: var(--select-accent);
+}
+
+.ai-select option {
+  background-color: var(--bg-2);
+  color: var(--text);
+}
+
+.ai-select option:checked {
+  background-color: #24345d;
+  color: var(--cyan-soft);
+}
+
+.ai-select option:disabled,
+.ai-select select:disabled,
+.ai-settings fieldset:disabled .ai-select {
+  color: var(--muted);
+}
+
+.ai-select select:disabled {
+  border-color: var(--line);
+  background-color: var(--bg-1);
+  cursor: not-allowed;
 }
 
 .ai-settings :focus-visible {

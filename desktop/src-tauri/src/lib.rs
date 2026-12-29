@@ -49,7 +49,14 @@ pub fn run() {
     #[cfg(target_os = "linux")]
     linux_desktop::prepare();
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "linux")]
+    let builder = builder.setup(|_| {
+        linux_desktop::style_option_menus()?;
+        Ok(())
+    });
+
+    builder
         .invoke_handler(tauri::generate_handler![has_save, load_save, save_game])
         .run(tauri::generate_context!())
         .expect("error while running Connect Four");

@@ -84,8 +84,8 @@ export default function MenuScreen({
         <details className="ai-settings">
           <summary>AI settings</summary>
           <div className="ai-settings-grid">
-            <AiControls label="Computer 1" value={first} onChange={setFirst} />
-            <AiControls label="Computer 2" value={second} onChange={setSecond} />
+            <AiControls label="Computer 1" value={first} onChange={setFirst} disabled={loadingSave} />
+            <AiControls label="Computer 2" value={second} onChange={setSecond} disabled={loadingSave} />
           </div>
         </details>
 
@@ -118,30 +118,35 @@ export default function MenuScreen({
 }
 
 
-function AiControls({ label, value, onChange }: {
+function AiControls({ label, value, onChange, disabled }: {
   label: string;
   value: AiSettings;
   onChange: (value: AiSettings) => void;
+  disabled: boolean;
 }) {
   return (
-    <fieldset>
+    <fieldset disabled={disabled}>
       <legend>{label}</legend>
       <label>
         Algorithm
-        <select value={value.algorithm} onChange={(event) =>
-          onChange({ ...value, algorithm: event.target.value as AiSettings["algorithm"] })}>
-          <option value="minimax">Minimax</option>
-          <option value="mcts">Monte Carlo Tree Search</option>
-        </select>
+        <span className="ai-select">
+          <select value={value.algorithm} onChange={(event) =>
+            onChange({ ...value, algorithm: event.target.value as AiSettings["algorithm"] })}>
+            <option value="minimax">Minimax</option>
+            <option value="mcts">Monte Carlo Tree Search</option>
+          </select>
+        </span>
       </label>
       <label>
         Difficulty
-        <select value={value.difficulty} onChange={(event) =>
-          onChange({ ...value, difficulty: event.target.value as AiSettings["difficulty"] })}>
-          <option value="easy">Easy</option>
-          <option value="normal">Normal</option>
-          <option value="hard">Hard</option>
-        </select>
+        <span className="ai-select">
+          <select value={value.difficulty} onChange={(event) =>
+            onChange({ ...value, difficulty: event.target.value as AiSettings["difficulty"] })}>
+            <option value="easy">Easy</option>
+            <option value="normal">Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </span>
       </label>
     </fieldset>
   );

@@ -321,6 +321,7 @@ name = "connect-four-desktop"
 version = "1.0.0"
 dependencies = [
  "glib",
+ "gtk",
  "serde",
  "serde_json",
  "tauri",

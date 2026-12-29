@@ -16,6 +16,8 @@ use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use gtk::prelude::CssProviderExt;
+
 const APP_ID: &str = "com.connectfour.desktop";
 const ICON_NAME: &str = "connect-four-desktop";
 const ENTRY_MARKER: &str = "X-Connect-Four-Desktop-Entry=1";
@@ -39,6 +41,34 @@ pub fn prepare() {
     if let Err(err) = try_ensure_desktop_integration() {
         eprintln!("warning: could not install the Linux desktop entry: {err}");
     }
+}
+
+pub fn style_option_menus() -> Result<(), glib::Error> {
+    let Some(screen) = gtk::gdk::Screen::default() else {
+        return Ok(());
+    };
+    // WebKitGTK renders native select popups as GTK tree views outside the web page.
+    let style = gtk::CssProvider::new();
+    style.load_from_data(
+        b"
+        treeview.view {
+            background-color: #111a3a;
+            color: #f4f7ff;
+        }
+        treeview.view:selected {
+            background-color: #24345d;
+            color: #9ffcf5;
+        }
+        treeview.view:disabled {
+            color: #9badd8;
+        }",
+    )?;
+    gtk::StyleContext::add_provider_for_screen(
+        &screen,
+        &style,
+        gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+    );
+    Ok(())
 }
 
 fn try_ensure_desktop_integration() -> Result<(), String> {

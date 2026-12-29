@@ -176,17 +176,48 @@ try {
 
   await page.keyboard.press("Escape");
   await page.getByText("AI settings", { exact: true }).click();
-  await page.getByRole("group", { name: "Computer 1" }).getByLabel("Difficulty").selectOption("easy");
-  await page.getByRole("group", { name: "Computer 2" }).getByLabel("Difficulty").selectOption("easy");
+  const first = page.getByRole("group", { name: "Computer 1" });
+  const second = page.getByRole("group", { name: "Computer 2" });
+  const firstAlgorithm = first.getByLabel("Algorithm");
+  const secondAlgorithm = second.getByLabel("Algorithm");
+  const firstDifficulty = first.getByLabel("Difficulty");
+  const secondDifficulty = second.getByLabel("Difficulty");
+
+  await firstAlgorithm.focus();
+  await page.keyboard.press("ArrowUp");
+  assert.equal(await firstAlgorithm.inputValue(), "minimax");
+  await page.keyboard.press("Tab");
+  assert.ok(await firstDifficulty.evaluate((control) => control === document.activeElement));
+  await firstDifficulty.selectOption("easy");
+  await firstDifficulty.selectOption("normal");
+  assert.equal(await secondDifficulty.inputValue(), "normal");
+  await secondAlgorithm.selectOption("mcts");
+  assert.equal(await firstAlgorithm.inputValue(), "minimax");
+  await secondDifficulty.selectOption("hard");
+  assert.equal(await firstDifficulty.inputValue(), "normal");
+
+  await page.setViewportSize({ width: 390, height: 840 });
+  assert.ok(await secondAlgorithm.evaluate(async (select) => {
+    await document.fonts.ready;
+    const style = getComputedStyle(select);
+    const canvas = document.createElement("canvas").getContext("2d");
+    canvas.font = style.font;
+    const availableWidth = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    return style.appearance === "none" && style.colorScheme === "dark" &&
+      canvas.measureText(select.selectedOptions[0].text).width <= availableWidth;
+  }), "the dark algorithm control should fit the long selected label on a narrow window");
+  await page.setViewportSize({ width: 1280, height: 840 });
+
   await page.getByTestId("mode-ai-vs-ai").click();
   await page.waitForFunction(
     () => document.querySelectorAll(".cell .disc:not(.ghost)").length >= 2,
   );
-  await page.getByTestId("player-card-0").getByText("MCTS · easy").waitFor();
-  await page.getByTestId("player-card-1").getByText("Minimax · easy").waitFor();
+  await page.getByTestId("player-card-0").getByText("Minimax · normal").waitFor();
+  await page.getByTestId("player-card-1").getByText("MCTS · hard").waitFor();
   await page.getByRole("button", { name: "Menu" }).click();
   await page.getByTestId("continue-game").click();
-  await page.getByTestId("player-card-0").getByText("MCTS · easy").waitFor();
+  await page.getByTestId("player-card-0").getByText("Minimax · normal").waitFor();
+  await page.getByTestId("player-card-1").getByText("MCTS · hard").waitFor();
 
   console.log("UI interaction tests passed.");
 } finally {
