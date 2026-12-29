@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T07:44:58Z",
+  "title": "Design System: Connect Four",
+  "extensions": {
+    "colorMeta": {
+      "midnight": {
+        "role": "primary",
+        "displayName": "Midnight",
+        "canonical": "oklch(14.2% 0.023 268.4)",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424d",
+          "#5c616e",
+          "#7c8290",
+          "#a0a5b2",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "midnight-raised": {
+        "role": "primary",
+        "displayName": "Midnight Raised",
+        "canonical": "oklch(18.0% 0.042 269.3)",
+        "tonalRamp": [
+          "#080b13",
+          "#1f2533",
+          "#3a4156",
+          "#576179",
+          "#78829c",
+          "#9ba5bd",
+          "#c1c9dd",
+          "#e9eefc"
+        ]
+      },
+      "navy-surface": {
+        "role": "primary",
+        "displayName": "Navy Surface",
+        "canonical": "oklch(23.0% 0.063 269.2)",
+        "tonalRamp": [
+          "#070a17",
+          "#1c243a",
+          "#364160",
+          "#536085",
+          "#7381a8",
+          "#97a4c9",
+          "#bdc9e6",
+          "#e7eeff"
+        ]
+      },
+      "panel": {
+        "role": "primary",
+        "displayName": "Glass Panel",
+        "canonical": "rgba(17, 26, 56, 0.66)",
+        "tonalRamp": [
+          "#070b16",
+          "#1d2439",
+          "#36415e",
+          "#536083",
+          "#7481a6",
+          "#97a4c7",
+          "#bec9e5",
+          "#e7eeff"
+        ]
+      },
+      "panel-strong": {
+        "role": "primary",
+        "displayName": "Glass Panel Strong",
+        "canonical": "rgba(15, 24, 54, 0.92)",
+        "tonalRamp": [
+          "#070b17",
+          "#1d2439",
+          "#36415e",
+          "#536083",
+          "#7381a7",
+          "#97a4c7",
+          "#bec9e5",
+          "#e7eeff"
+        ]
+      },
+      "hairline": {
+        "role": "primary",
+        "displayName": "Periwinkle Hairline",
+        "canonical": "rgba(148, 175, 255, 0.14)",
+        "tonalRamp": [
+          "#040821",
+          "#15214c",
+          "#2c3d79",
+          "#465ca4",
+          "#667ec9",
+          "#8aa2e7",
+          "#b3c8ff",
+          "#e3eeff"
+        ]
+      },
+      "hairline-strong": {
+        "role": "primary",
+        "displayName": "Periwinkle Hairline Strong",
+        "canonical": "rgba(148, 175, 255, 0.3)",
+        "tonalRamp": [
+          "#040821",
+          "#15214c",
+          "#2c3d79",
+          "#465ca4",
+          "#667ec9",
+          "#8aa2e7",
+          "#b3c8ff",
+          "#e3eeff"
+        ]
+      },
+      "text": {
+        "role": "primary",
+        "displayName": "Luminous Text",
+        "canonical": "oklch(97.6% 0.011 269.6)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#404247",
+          "#5f6168",
+          "#808289",
+          "#a2a5ab",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "muted": {
+        "role": "primary",
+        "displayName": "Muted Periwinkle",
+        "canonical": "oklch(74.9% 0.065 267.1)",
+        "tonalRamp": [
+          "#060a18",
+          "#1b243b",
+          "#344161",
+          "#516086",
+          "#7182aa",
+          "#95a5ca",
+          "#bcc9e7",
+          "#e6eeff"
+        ]
+      },
+      "dim": {
+        "role": "primary",
+        "displayName": "Dim Periwinkle",
+        "canonical": "oklch(61.7% 0.071 268.3)",
+        "tonalRamp": [
+          "#060a19",
+          "#1b243d",
+          "#344064",
+          "#50608a",
+          "#7081ad",
+          "#94a4cd",
+          "#bbc9ea",
+          "#e5eeff"
+        ]
+      },
+      "ember-coral": {
+        "role": "secondary",
+        "displayName": "Ember Coral",
+        "canonical": "oklch(69.7% 0.194 18.6)",
+        "tonalRamp": [
+          "#250000",
+          "#540008",
+          "#86001a",
+          "#b40d33",
+          "#dd4153",
+          "#fe727a",
+          "#ffa4a7",
+          "#ffd8d8"
+        ]
+      },
+      "coral-soft": {
+        "role": "secondary",
+        "displayName": "Coral Soft",
+        "canonical": "oklch(79.2% 0.121 15.1)",
+        "tonalRamp": [
+          "#1d0105",
+          "#450e17",
+          "#6f242f",
+          "#99404b",
+          "#bf626b",
+          "#e0898f",
+          "#fbb3b8",
+          "#ffe0e3"
+        ]
+      },
+      "coral-deep": {
+        "role": "secondary",
+        "displayName": "Coral Deep",
+        "canonical": "oklch(53.9% 0.192 14.6)",
+        "tonalRamp": [
+          "#250002",
+          "#53000f",
+          "#840024",
+          "#b3113e",
+          "#db425e",
+          "#fc7283",
+          "#ffa4ae",
+          "#ffd7dc"
+        ]
+      },
+      "coral-glow": {
+        "role": "secondary",
+        "displayName": "Coral Glow",
+        "canonical": "rgba(255, 95, 109, 0.32)",
+        "tonalRamp": [
+          "#250000",
+          "#540008",
+          "#86001a",
+          "#b40d33",
+          "#dd4153",
+          "#fe727a",
+          "#ffa4a7",
+          "#ffd8d8"
+        ]
+      },
+      "plasma-cyan": {
+        "role": "primary",
+        "displayName": "Plasma Cyan",
+        "canonical": "oklch(83.6% 0.139 185.6)",
+        "tonalRamp": [
+          "#00120f",
+          "#00322c",
+          "#00554b",
+          "#00786c",
+          "#009b8e",
+          "#1cbdb0",
+          "#7aded2",
+          "#bffdf4"
+        ]
+      },
+      "cyan-soft": {
+        "role": "primary",
+        "displayName": "Cyan Soft",
+        "canonical": "oklch(93.1% 0.089 189.6)",
+        "tonalRamp": [
+          "#00100f",
+          "#002e2b",
+          "#004f4b",
+          "#00716c",
+          "#34938e",
+          "#66b5b0",
+          "#9bd7d2",
+          "#d1f8f4"
+        ]
+      },
+      "cyan-deep": {
+        "role": "primary",
+        "displayName": "Cyan Deep",
+        "canonical": "oklch(54.8% 0.094 212.3)",
+        "tonalRamp": [
+          "#000f15",
+          "#002c37",
+          "#004d5b",
+          "#006e80",
+          "#2d91a3",
+          "#62b3c3",
+          "#98d5e2",
+          "#cff7ff"
+        ]
+      },
+      "cyan-glow": {
+        "role": "primary",
+        "displayName": "Cyan Glow",
+        "canonical": "rgba(47, 230, 214, 0.28)",
+        "tonalRamp": [
+          "#00120f",
+          "#00322c",
+          "#00554b",
+          "#00786c",
+          "#009b8e",
+          "#1cbdb0",
+          "#7aded2",
+          "#bffdf4"
+        ]
+      },
+      "victory-gold": {
+        "role": "tertiary",
+        "displayName": "Victory Gold",
+        "canonical": "oklch(88.0% 0.135 86.1)",
+        "tonalRamp": [
+          "#130900",
+          "#362100",
+          "#5b3b00",
+          "#825900",
+          "#a57b00",
+          "#c69f43",
+          "#e4c582",
+          "#ffecc1"
+        ]
+      },
+      "iris": {
+        "role": "tertiary",
+        "displayName": "Iris",
+        "canonical": "oklch(74.8% 0.129 270.8)",
+        "tonalRamp": [
+          "#040723",
+          "#161f4f",
+          "#2c3b7d",
+          "#475aa9",
+          "#667cce",
+          "#8aa1ec",
+          "#b3c7ff",
+          "#e3eeff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Menu title only; the word Four carries the coral-to-cyan gradient."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Result modal title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Top-bar brand name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Menu subtitle and supporting copy."
+      },
+      "label": {
+        "displayName": "Label / Eyebrow",
+        "purpose": "Uppercase micro-labels, chips, and timer captions."
+      },
+      "mono": {
+        "displayName": "Mono / Timer",
+        "purpose": "Countdown timers, board column labels, symbol chips, and keycaps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "stage-panel",
+        "value": "0 42px 100px rgba(0, 0, 0, 0.55), 0 0 80px rgba(47, 230, 214, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
+        "purpose": "Menu card and large stage panels; deep drop with a faint cyan halo and inset top highlight."
+      },
+      {
+        "name": "modal-card",
+        "value": "0 42px 96px rgba(0, 0, 0, 0.62), 0 0 72px rgba(47, 230, 214, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
+        "purpose": "Result modal; deeper drop and stronger cyan halo than the menu card."
+      },
+      {
+        "name": "board-frame",
+        "value": "0 36px 74px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(7, 11, 27, 0.85), inset 0 2px 1px rgba(255, 255, 255, 0.18), inset 0 -24px 44px rgba(4, 8, 24, 0.55)",
+        "purpose": "Beveled, recessed board case."
+      },
+      {
+        "name": "player-card",
+        "value": "0 18px 46px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.075)",
+        "purpose": "Player cards at rest."
+      },
+      {
+        "name": "player-card-active",
+        "value": "0 22px 48px rgba(0, 0, 0, 0.36), 0 0 32px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.13)",
+        "purpose": "Active player card; glow uses the player's accent (coral or cyan)."
+      },
+      {
+        "name": "player-card-winner",
+        "value": "0 22px 48px rgba(0, 0, 0, 0.38), 0 0 34px rgba(255, 209, 102, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
+        "purpose": "Winning player card; gold glow."
+      },
+      {
+        "name": "cell-recess",
+        "value": "inset 0 11px 18px rgba(0, 0, 0, 0.72), inset 0 -3px 7px rgba(120, 160, 255, 0.13), inset 0 0 0 2px rgba(70, 100, 200, 0.19), 0 1px 0 rgba(255, 255, 255, 0.12)",
+        "purpose": "Concave board holes."
+      },
+      {
+        "name": "disc-coral",
+        "value": "inset 0 -7px 12px rgba(70, 0, 22, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.28), 0 9px 18px rgba(0, 0, 0, 0.4), 0 0 22px rgba(255, 95, 109, 0.24)",
+        "purpose": "Glossy coral X disc."
+      },
+      {
+        "name": "disc-cyan",
+        "value": "inset 0 -7px 12px rgba(0, 42, 52, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.3), 0 9px 18px rgba(0, 0, 0, 0.4), 0 0 22px rgba(47, 230, 214, 0.22)",
+        "purpose": "Glossy cyan O disc."
+      },
+      {
+        "name": "btn-primary",
+        "value": "0 12px 28px rgba(47, 230, 214, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5)",
+        "purpose": "Primary gradient button at rest."
+      },
+      {
+        "name": "btn-primary-hover",
+        "value": "0 16px 34px rgba(47, 230, 214, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55)",
+        "purpose": "Primary button hover lift."
+      },
+      {
+        "name": "toast",
+        "value": "0 16px 42px rgba(0, 0, 0, 0.48)",
+        "purpose": "Floating toast pill."
+      },
+      {
+        "name": "kbd",
+        "value": "0 1px 0 rgba(0, 0, 0, 0.25)",
+        "purpose": "Tiny lip under keyboard keycaps."
+      },
+      {
+        "name": "mode-card-hover",
+        "value": "0 18px 38px rgba(0, 0, 0, 0.3)",
+        "purpose": "Hover lift shadow for menu mode cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "drop-in",
+        "value": "0.4s cubic-bezier(0.2, 0.82, 0.3, 1.08)",
+        "purpose": "Dropping disc falls from calc(var(--fall-rows, 6) * -104%) with a slight overshoot."
+      },
+      {
+        "name": "card-rise",
+        "value": "0.5s cubic-bezier(0.2, 0.85, 0.3, 1)",
+        "purpose": "Menu card entrance: fade plus translateY(14px) scale(0.985) to rest."
+      },
+      {
+        "name": "modal-in",
+        "value": "0.32s cubic-bezier(0.2, 0.88, 0.3, 1.08)",
+        "purpose": "Result modal entrance: fade plus translateY(14px) scale(0.96) to rest."
+      },
+      {
+        "name": "toast-in",
+        "value": "0.25s ease",
+        "purpose": "Toast slides up 10px while fading in."
+      },
+      {
+        "name": "fade-in",
+        "value": "0.25s ease",
+        "purpose": "Modal backdrop fade."
+      },
+      {
+        "name": "orb-drift",
+        "value": "16s ease-in-out infinite alternate",
+        "purpose": "Ambient blurred glow orbs drift and gently scale."
+      },
+      {
+        "name": "status-pulse",
+        "value": "1.5s ease-in-out infinite",
+        "purpose": "Active player status dot pulses opacity 1 to 0.55 and scale 0.82."
+      },
+      {
+        "name": "win-glow",
+        "value": "1.45s ease-in-out 0.35s infinite alternate",
+        "purpose": "Winning cells breathe an inset gold ring and outer gold glow."
+      },
+      {
+        "name": "low-time-pulse",
+        "value": "0.9s ease-in-out infinite",
+        "purpose": "Low timer value pulses opacity between 1 and 0.55."
+      },
+      {
+        "name": "ghost-float",
+        "value": "1.8s ease-in-out infinite",
+        "purpose": "Preview ghost disc floats 4% vertically."
+      },
+      {
+        "name": "control-transition",
+        "value": "0.18s ease",
+        "purpose": "Top-bar button hover transitions."
+      },
+      {
+        "name": "mode-card-transition",
+        "value": "0.22s ease",
+        "purpose": "Menu mode-card hover transitions."
+      },
+      {
+        "name": "card-transition",
+        "value": "0.26s ease",
+        "purpose": "Player card active transition."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.001ms",
+        "purpose": "All animations and transitions collapse under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1020px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Mode Card",
+      "kind": "button",
+      "refersTo": "mode-card",
+      "description": "Glass menu tile for choosing a game mode; tinted icon well, hover lift, iris highlight.",
+      "html": "<button class=\"ds-mode-card\" type=\"button\">\n  <span class=\"ds-mode-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg></span>\n  <span class=\"ds-mode-copy\"><strong>Two Players</strong><small>Local hot-seat match</small></span>\n</button>",
+      "css": "/* component: Mode Card */\n.ds-mode-card { position: relative; display: inline-flex; align-items: center; gap: 14px; width: 100%; padding: 17px 18px; border-radius: 20px; border: 1px solid rgba(148, 175, 255, 0.14); background: linear-gradient(150deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)); color: #f4f7ff; font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; text-align: left; cursor: pointer; overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease; }\n.ds-mode-card::after { content: \"\"; position: absolute; inset: 0; background: radial-gradient(circle at 18% 0%, rgba(99, 125, 255, 0.22), transparent 55%); opacity: 0; transition: opacity 0.22s ease; pointer-events: none; }\n.ds-mode-card:hover { transform: translateY(-2px); border-color: rgba(148, 175, 255, 0.42); background: linear-gradient(150deg, rgba(99, 125, 255, 0.18), rgba(255, 255, 255, 0.045)); box-shadow: 0 18px 38px rgba(0, 0, 0, 0.3); }\n.ds-mode-card:hover::after { opacity: 1; }\n.ds-mode-card:focus-visible { outline: 2px solid #2fe6d6; outline-offset: 2px; }\n.ds-mode-card:active { transform: translateY(0); }\n.ds-mode-icon { position: relative; z-index: 1; width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; border-radius: 14px; background: rgba(6, 11, 28, 0.55); border: 1px solid rgba(148, 175, 255, 0.14); color: #ff9aa2; box-shadow: inset 0 0 22px rgba(255, 95, 109, 0.14); }\n.ds-mode-copy { position: relative; z-index: 1; min-width: 0; display: block; }\n.ds-mode-copy strong { display: block; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }\n.ds-mode-copy small { display: block; margin-top: 3px; font-size: 12.5px; color: #9badd8; }"
+    },
+    {
+      "name": "Continue Button",
+      "kind": "button",
+      "refersTo": "continue-btn",
+      "description": "Full-width glass continue bar that wakes in cyan on hover, with a disabled/no-save state.",
+      "html": "<button class=\"ds-continue-btn\" type=\"button\">\n  <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.5l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z\"/><path d=\"M2 11h20\"/></svg>\n  Continue Saved Game\n</button>",
+      "css": "/* component: Continue Button */\n.ds-continue-btn { width: 100%; padding: 15px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 20px; border: 1px solid rgba(148, 175, 255, 0.14); background: rgba(255, 255, 255, 0.035); color: #f4f7ff; font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }\n.ds-continue-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(47, 230, 214, 0.4); background: rgba(47, 230, 214, 0.08); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28); }\n.ds-continue-btn:focus-visible { outline: 2px solid #2fe6d6; outline-offset: 2px; }\n.ds-continue-btn:active:not(:disabled) { transform: translateY(0); }\n.ds-continue-btn:disabled { opacity: 0.46; cursor: not-allowed; }\n.ds-continue-btn .ds-continue-hint { margin-left: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; color: #9badd8; background: rgba(255, 255, 255, 0.05); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "btn-ghost",
+      "description": "Compact glass top-bar button with icon, label, and keycap hint.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">\n  <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z\"/><path d=\"M17 21v-8H7v8M7 3v5h8\"/></svg>\n  Save\n  <kbd class=\"ds-kbd\">S</kbd>\n</button>",
+      "css": "/* component: Ghost Button */\n.ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border-radius: 12px; border: 1px solid rgba(148, 175, 255, 0.14); background: rgba(255, 255, 255, 0.045); color: #f4f7ff; font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; font-size: 12.5px; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease; }\n.ds-btn-ghost:hover:not(:disabled) { transform: translateY(-1px); background: rgba(255, 255, 255, 0.085); border-color: rgba(148, 175, 255, 0.3); }\n.ds-btn-ghost:focus-visible { outline: 2px solid #2fe6d6; outline-offset: 2px; }\n.ds-btn-ghost:active:not(:disabled) { transform: translateY(0); }\n.ds-btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }\n.ds-btn-ghost .ds-kbd { font-family: \"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, monospace; font-size: 10px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 5px; color: #9badd8; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "btn-primary",
+      "description": "Iris-to-cyan gradient action button used for Play Again in the result modal.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">\n  <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 15.5-6.2L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-15.5 6.2L3 16\"/><path d=\"M3 21v-5h5\"/></svg>\n  Play Again\n</button>",
+      "css": "/* component: Primary Button */\n.ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.24); background: linear-gradient(135deg, #8fa8ff 0%, #2fe6d6 100%); color: #060913; font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 12px 28px rgba(47, 230, 214, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5); transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease; }\n.ds-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 16px 34px rgba(47, 230, 214, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55); }\n.ds-btn-primary:focus-visible { outline: 2px solid #2fe6d6; outline-offset: 2px; }\n.ds-btn-primary:active { transform: translateY(0); filter: brightness(0.98); }"
+    },
+    {
+      "name": "Player Card (Active)",
+      "kind": "card",
+      "refersTo": "player-card",
+      "description": "Frosted scoreboard card for a player; active state lifts 3px with accent border and glow.",
+      "html": "<aside class=\"ds-player-card ds-active\">\n  <div class=\"ds-player-head\">\n    <div class=\"ds-player-avatar\" aria-hidden=\"true\"><div class=\"ds-disc ds-disc-x\"></div></div>\n    <div class=\"ds-player-meta\">\n      <div class=\"ds-player-name-row\"><span class=\"ds-player-name\">Player 1</span><span class=\"ds-symbol-chip ds-symbol-x\">X</span></div>\n      <div class=\"ds-player-role\">Human player</div>\n    </div>\n  </div>\n  <div class=\"ds-player-status\" aria-live=\"polite\"><span class=\"ds-status-dot\"></span>Your turn</div>\n  <div class=\"ds-timer-row\"><span class=\"ds-timer-label\">Time remaining</span><span class=\"ds-timer-value\">01:38</span></div>\n  <div class=\"ds-timer-track\"><div class=\"ds-timer-fill\"></div></div>\n</aside>",
+      "css": "/* component: Player Card (Active) */\n.ds-player-card { position: relative; width: 210px; padding: 20px 18px 18px; border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, rgba(25, 39, 84, 0.76), rgba(10, 17, 40, 0.82)); border: 1px solid rgba(148, 175, 255, 0.14); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.075); backdrop-filter: blur(18px); font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; color: #f4f7ff; transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease; }\n.ds-player-card::before { content: \"\"; position: absolute; inset: 0; background: radial-gradient(circle at 20% 0%, rgba(255, 95, 109, 0.32), transparent 58%); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }\n.ds-player-card.ds-active { transform: translateY(-3px); border-color: rgba(255, 95, 109, 0.62); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36), 0 0 32px rgba(255, 95, 109, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.13); }\n.ds-player-card.ds-active::before { opacity: 1; }\n.ds-player-head { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }\n.ds-player-avatar { flex-shrink: 0; width: 54px; height: 54px; padding: 5px; display: grid; place-items: center; border-radius: 50%; background: rgba(5, 10, 25, 0.66); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 18px rgba(0, 0, 0, 0.28); }\n.ds-player-meta { min-width: 0; }\n.ds-player-name-row { display: flex; align-items: center; gap: 7px; min-width: 0; }\n.ds-player-name { font-size: 15px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.ds-symbol-chip { flex-shrink: 0; width: 19px; height: 19px; display: grid; place-items: center; border-radius: 6px; font-family: \"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, monospace; font-size: 10px; font-weight: 700; }\n.ds-symbol-x { color: #ff9aa2; background: rgba(255, 95, 109, 0.12); border: 1px solid rgba(255, 95, 109, 0.25); }\n.ds-player-role { margin-top: 4px; font-size: 11.5px; color: #9badd8; white-space: nowrap; }\n.ds-player-status { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; margin-top: 16px; font-size: 12px; font-weight: 550; color: #ff9aa2; min-height: 18px; }\n.ds-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff5f6d; box-shadow: 0 0 12px #ff5f6d; animation: ds-status-pulse 1.5s ease-in-out infinite; }\n.ds-timer-row { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 14px; }\n.ds-timer-label { font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #7384b1; }\n.ds-timer-value { font-family: \"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, monospace; font-size: 26px; font-weight: 600; letter-spacing: -0.04em; color: #f4f7ff; font-variant-numeric: tabular-nums; }\n.ds-timer-track { position: relative; z-index: 1; height: 5px; margin-top: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }\n.ds-timer-fill { height: 100%; width: 98%; border-radius: inherit; background: linear-gradient(90deg, #ff5f6d, #ff9aa2); box-shadow: 0 0 12px rgba(255, 95, 109, 0.32); }\n.ds-disc { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; }\n.ds-disc::before { content: \"\"; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 48%); opacity: 0.75; pointer-events: none; }\n.ds-disc::after { content: \"\"; position: absolute; top: 14%; left: 20%; width: 24%; height: 15%; border-radius: 50%; background: rgba(255, 255, 255, 0.75); filter: blur(1px); transform: rotate(-28deg); pointer-events: none; }\n.ds-disc-x { background: radial-gradient(circle at 34% 28%, #ffd3cc 0%, #ff8b84 18%, #ff5765 46%, #da2f4f 68%, #a5193c 100%); box-shadow: inset 0 -7px 12px rgba(70, 0, 22, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.28), 0 9px 18px rgba(0, 0, 0, 0.4), 0 0 22px rgba(255, 95, 109, 0.24); }\n@keyframes ds-status-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.82); } }"
+    },
+    {
+      "name": "Board Frame",
+      "kind": "custom",
+      "refersTo": "board-frame",
+      "description": "Recessed glass board with circular cells and glossy coral/cyan discs; the signature surface of the app.",
+      "html": "<div class=\"ds-board-frame\" role=\"img\" aria-label=\"Connect Four board preview\">\n  <div class=\"ds-board-grid\">\n    <div class=\"ds-cell\"><div class=\"ds-disc ds-disc-x\"></div></div>\n    <div class=\"ds-cell\"><div class=\"ds-disc ds-disc-o\"></div></div>\n    <div class=\"ds-cell\"><div class=\"ds-disc ds-disc-x\"></div></div>\n    <div class=\"ds-cell\"><div class=\"ds-disc ds-disc-o\"></div></div>\n    <div class=\"ds-cell\"><div class=\"ds-disc ds-disc-x\"></div></div>\n    <div class=\"ds-cell\"><div class=\"ds-disc ds-disc-o\"></div></div>\n    <div class=\"ds-cell\"><div class=\"ds-disc ds-disc-ghost ds-disc-x\"></div></div>\n    <div class=\"ds-cell\"><div class=\"ds-disc ds-disc-o\"></div></div>\n  </div>\n</div>",
+      "css": "/* component: Board Frame */\n.ds-board-frame { width: 320px; max-width: 100%; padding: 18px; border-radius: 32px; overflow: hidden; background: radial-gradient(110% 90% at 28% 0%, rgba(92, 126, 255, 0.3), transparent 55%), linear-gradient(165deg, #1b2d6b 0%, #111c4b 48%, #0a1337 100%); border: 1px solid rgba(148, 175, 255, 0.3); box-shadow: 0 36px 74px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(7, 11, 27, 0.85), inset 0 2px 1px rgba(255, 255, 255, 0.18), inset 0 -24px 44px rgba(4, 8, 24, 0.55); }\n.ds-board-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }\n.ds-cell { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #0d1636 0%, #070e22 60%, #040918 100%); box-shadow: inset 0 11px 18px rgba(0, 0, 0, 0.72), inset 0 -3px 7px rgba(120, 160, 255, 0.13), inset 0 0 0 2px rgba(70, 100, 200, 0.19), 0 1px 0 rgba(255, 255, 255, 0.12); }\n.ds-disc { position: relative; display: block; width: 86%; height: 86%; border-radius: 50%; }\n.ds-disc::before { content: \"\"; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 48%); opacity: 0.75; pointer-events: none; }\n.ds-disc::after { content: \"\"; position: absolute; top: 14%; left: 20%; width: 24%; height: 15%; border-radius: 50%; background: rgba(255, 255, 255, 0.75); filter: blur(1px); transform: rotate(-28deg); pointer-events: none; }\n.ds-disc-x { background: radial-gradient(circle at 34% 28%, #ffd3cc 0%, #ff8b84 18%, #ff5765 46%, #da2f4f 68%, #a5193c 100%); box-shadow: inset 0 -7px 12px rgba(70, 0, 22, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.28), 0 9px 18px rgba(0, 0, 0, 0.4), 0 0 22px rgba(255, 95, 109, 0.24); }\n.ds-disc-o { background: radial-gradient(circle at 34% 28%, #e3fffc 0%, #8ffaf1 18%, #37e4d5 46%, #13b6b6 68%, #087384 100%); box-shadow: inset 0 -7px 12px rgba(0, 42, 52, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.3), 0 9px 18px rgba(0, 0, 0, 0.4), 0 0 22px rgba(47, 230, 214, 0.22); }\n.ds-disc-ghost { opacity: 0.34; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4), 0 0 18px rgba(255, 255, 255, 0.08); filter: saturate(0.85); }\n.ds-disc-ghost::before, .ds-disc-ghost::after { display: none; }"
+    },
+    {
+      "name": "Toast",
+      "kind": "chip",
+      "refersTo": "toast",
+      "description": "Floating status pill; info uses navy glass, error swaps to a coral-tinted dark fill.",
+      "html": "<div class=\"ds-toast\" role=\"status\">Game saved</div>",
+      "css": "/* component: Toast */\n.ds-toast { display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; font-size: 13px; font-weight: 550; color: #f4f7ff; background: rgba(13, 21, 47, 0.94); border: 1px solid rgba(148, 175, 255, 0.3); box-shadow: 0 16px 42px rgba(0, 0, 0, 0.48); backdrop-filter: blur(16px); animation: ds-toast-in 0.25s ease both; }\n.ds-toast.ds-toast-error { border-color: rgba(255, 95, 109, 0.48); color: #ffc8cc; background: rgba(42, 16, 28, 0.94); }\n@keyframes ds-toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }"
+    },
+    {
+      "name": "Result Modal",
+      "kind": "card",
+      "refersTo": "modal-card",
+      "description": "Victory modal card over a blurred dark scrim; gold emblem for wins, cyan for draws.",
+      "html": "<div class=\"ds-modal-demo\">\n  <div class=\"ds-modal-card\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Player 1 wins!\">\n    <div class=\"ds-modal-emblem\" aria-hidden=\"true\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z\"/><path d=\"M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3\"/></svg></div>\n    <div class=\"ds-modal-eyebrow\">Victory</div>\n    <h2 class=\"ds-modal-title\">Player 1 wins!</h2>\n    <p class=\"ds-modal-subtitle\">Four in a row — a beautifully timed finish.</p>\n    <div class=\"ds-modal-actions\">\n      <button class=\"ds-btn-primary\" type=\"button\">Play Again</button>\n      <button class=\"ds-btn-ghost\" type=\"button\">Main Menu</button>\n    </div>\n  </div>\n</div>",
+      "css": "/* component: Result Modal */\n.ds-modal-demo { display: grid; place-items: center; padding: 24px; border-radius: 24px; background: rgba(3, 6, 16, 0.64); backdrop-filter: blur(9px); animation: ds-fade-in 0.25s ease both; }\n.ds-modal-card { width: min(380px, 100%); padding: 34px 32px 28px; border-radius: 28px; text-align: center; background: linear-gradient(160deg, rgba(28, 43, 94, 0.95), rgba(9, 15, 36, 0.97)); border: 1px solid rgba(148, 175, 255, 0.22); box-shadow: 0 42px 96px rgba(0, 0, 0, 0.62), 0 0 72px rgba(47, 230, 214, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1); font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; color: #f4f7ff; animation: ds-modal-in 0.32s cubic-bezier(0.2, 0.88, 0.3, 1.08) both; }\n.ds-modal-emblem { width: 62px; height: 62px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 20px; color: #ffd166; background: rgba(255, 209, 102, 0.1); border: 1px solid rgba(255, 209, 102, 0.28); box-shadow: 0 0 34px rgba(255, 209, 102, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12); }\n.ds-modal-eyebrow { font-size: 11px; font-weight: 650; letter-spacing: 0.2em; text-transform: uppercase; color: #ffd166; }\n.ds-modal-title { margin: 9px 0 8px; font-size: 34px; line-height: 1.05; letter-spacing: -0.045em; font-weight: 700; }\n.ds-modal-subtitle { margin: 0 auto; max-width: 320px; font-size: 14px; line-height: 1.5; color: #9badd8; }\n.ds-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 24px; }\n.ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.24); background: linear-gradient(135deg, #8fa8ff 0%, #2fe6d6 100%); color: #060913; font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 12px 28px rgba(47, 230, 214, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5); transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease; }\n.ds-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 16px 34px rgba(47, 230, 214, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55); }\n.ds-btn-primary:focus-visible, .ds-btn-ghost:focus-visible { outline: 2px solid #2fe6d6; outline-offset: 2px; }\n.ds-btn-primary:active { transform: translateY(0); }\n.ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(148, 175, 255, 0.14); background: rgba(255, 255, 255, 0.045); color: #f4f7ff; font-family: \"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease; }\n.ds-btn-ghost:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.085); border-color: rgba(148, 175, 255, 0.3); }\n.ds-btn-ghost:active { transform: translateY(0); }\n@keyframes ds-fade-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes ds-modal-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }"
+    },
+    {
+      "name": "Keycap",
+      "kind": "chip",
+      "refersTo": "kbd",
+      "description": "Tiny monospace key token used in button hints and the footer shortcut bar.",
+      "html": "<span class=\"ds-kbd-row\"><kbd class=\"ds-kbd\">Esc</kbd><kbd class=\"ds-kbd\">S</kbd><kbd class=\"ds-kbd\">Enter</kbd></span>",
+      "css": "/* component: Keycap */\n.ds-kbd-row { display: inline-flex; align-items: center; gap: 6px; }\n.ds-kbd { font-family: \"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, monospace; font-size: 10px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 5px; color: #9badd8; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Midnight Arcade Cabinet",
+    "overview": "The desktop app is a sleek, backlit arcade console after hours: a deep navy stage holding one luminous board, two glowing player signals, and a single gold victory light. The mood is confident, luminous, and playfully competitive. The palette is dark by default — only the discs, active states, and winner treatment carry strong saturation — so the game reads as a premium tabletop object rather than a utility window.\n\nThe material language is layered glass over a staged gradient: drifting blurred orbs, a faint dot grid, frosted panels with 1px periwinkle hairlines, inset top highlights, and deep soft shadows. The board is the tactile centerpiece — recessed circular cells with concave inner shadows and glossy, domed discs with specular highlights. Space Grotesk gives the interface a tight, modern display voice, while JetBrains Mono is reserved for timers, column numbers, and shortcut keycaps. Motion is cinematic and ambient: discs drop with a slight overshoot, status dots pulse, glow orbs drift, and winning cells breathe gold — all of which collapses to effectively zero duration under `prefers-reduced-motion`.\n\nThe confirmed anti-reference is flat monochrome minimalism. White or high-key surfaces, unlayered solids, and stark black-and-white styling are off-brand; the dark stage and ambient glow are the identity. Ambience still stays subordinate to play: glows are soft, copy is sparse, and the board remains the brightest, most detailed object on screen. This system governs the React frontend in `desktop/src/styles.css` and `desktop/src/components/`.",
+    "keyCharacteristics": [
+      "Deep navy layered stage (`#060913` → `#111a3a`) with drifting blurred glow orbs and a masked dot grid.",
+      "Frosted glass surfaces with 1px translucent periwinkle hairlines and inset top highlights.",
+      "Two player signals — ember coral for X and plasma cyan for O — plus victory gold reserved for wins.",
+      "Recessed circular cells and glossy domed discs as the signature tactile element.",
+      "Tight Space Grotesk display typography paired with JetBrains Mono for timers, labels, and keycaps.",
+      "Generous radii (12–34px on surfaces and controls) and cinematic motion that respects reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Player Color Lock Rule",
+        "body": "Coral always means X / Player 1; cyan always means O / Player 2; gold always means winner. Never swap accents or reuse them for unrelated decoration that could imply a player.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal-on-Dark Rule",
+        "body": "Accent colors live as luminous signals — disc bodies, glows, gradients, borders — against navy surfaces. Large backgrounds stay in the midnight family so the discs are the brightest objects in play.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grotesk-Voice-Mono-Data Rule",
+        "body": "Space Grotesk speaks for the interface; JetBrains Mono only reports data and shortcuts. Never set headings, buttons, or body paragraphs in mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight-Display Rule",
+        "body": "Display and headline sizes tighten tracking (-0.055em and -0.045em) with near-unit line-height; body and supporting copy stay open and unrushed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Board-First Rule",
+        "body": "The playfield is always the largest, centered surface (max 610px); player cards flank at 200px and chrome stays peripheral.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fold-at-Two Rule",
+        "body": "Below 1020px, player cards move above the board; below 640px, secondary chrome hides so the board keeps maximum width and legibility.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lit-From-Above Rule",
+        "body": "Raised glass gets a 1px inset top highlight and a deep down-shadow; recessed surfaces (cells, board interior) get inset shadows instead. Never mix the two cues on one element.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glow-Means-State Rule",
+        "body": "Accent glows switch on for active turn, winner, dropping disc, focus, or error; inactive elements keep their glow off. Ambient orb glow is the only constant glow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft-Console Rule",
+        "body": "Big surfaces are rounded 20–34px, controls 12–20px, keycaps 5px; only discs, cells, avatars, and status dots are true circles.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep coral locked to X / Player 1 and cyan locked to O / Player 2, with gold (#ffd166) strictly for victory.",
+      "**Do** layer midnight gradients, ambient glow orbs, and translucent glass panels with 18–24px backdrop blur for primary surfaces.",
+      "**Do** put a 1px hairline (rgba(148, 175, 255, 0.14)) on glass containers and step to rgba(148, 175, 255, 0.3) on hover.",
+      "**Do** use the cyan focus ring (2px solid, 2px offset; -2px inset on column buttons) on every interactive control.",
+      "**Do** set UI and display copy in Space Grotesk and timers, column labels, symbol chips, and keycaps in JetBrains Mono.",
+      "**Do** keep discs glossy and dimensional with radial gradients, a top-left specular highlight, inset bottom shadow, and a 9px drop shadow.",
+      "**Do** let motion stay cinematic and ambient (orb drift, pulsing active dots, 0.4s drop-in, gold win glow) while collapsing all animation under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** use flat monochrome minimalism, white panels, or high-key light surfaces; the dark staged atmosphere is the identity.",
+      "**Don't** swap coral and cyan roles or reuse player accents for non-game decoration.",
+      "**Don't** use square corners on cards, panels, or controls (minimum 12px on controls, 20px on cards).",
+      "**Don't** apply accent glow to inactive elements; glow always signals state.",
+      "**Don't** set headings, labels, or buttons in JetBrains Mono, or data readouts in Space Grotesk.",
+      "**Don't** introduce a third font family or replace the existing font pair without a system update.",
+      "**Don't** let chrome crowd the board: keep the 610px playfield dominant and hide the mode pill, player roles, and hint bar at ≤640px."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3df509303bed8a234e9bb51c75e3a3aad97c6abe417260fe4c7af9d76031f9a7"
+  }
+}
