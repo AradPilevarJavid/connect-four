@@ -112,12 +112,19 @@ cd desktop
 npm run tauri build
 ```
 
-You can also launch the desktop app from the Python launcher. It uses a prebuilt binary if one exists (or `CONNECT_FOUR_TAURI_BIN`), otherwise it runs `npm run tauri dev`:
+You can also launch the desktop app from the Python launcher (used by `make` and `make gui`):
 
 ```bash
 cd src
 python main.py --mode gui
 ```
+
+The launcher behaves as follows:
+
+- If a production release binary exists under `desktop/src-tauri/target/release/` (including a macOS app bundle), it launches that standalone binary directly.
+- Cached debug binaries under `target/debug/` are **not** launched directly because they expect the Vite dev server at `http://127.0.0.1:1420`.
+- If no production binary exists, it runs `npm run tauri dev` from `desktop/`, which starts both Vite and the Tauri app.
+- `CONNECT_FOUR_TAURI_BIN=/path/to/executable` overrides detection and launches that file directly. It must point to a standalone production build (a release binary or bundled app executable with embedded frontend assets), not a debug/dev binary that needs Vite running separately.
 
 ### Terminal UI
 

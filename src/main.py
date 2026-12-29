@@ -38,20 +38,29 @@ def run_pygame():
 
 
 def find_tauri_binary():
-    """Return a prebuilt Tauri desktop binary if one exists."""
+    """Return a standalone production Tauri binary if one exists.
+
+    Debug builds are intentionally excluded: they expect the Vite dev server
+    at http://127.0.0.1:1420 and must be launched through ``tauri dev``.
+    """
     override = os.environ.get("CONNECT_FOUR_TAURI_BIN")
     if override:
         path = Path(override).expanduser()
         if path.is_file():
             return path
+        print(
+            f"Warning: CONNECT_FOUR_TAURI_BIN does not point to a file: {path}",
+            file=sys.stderr,
+        )
 
     exe = "connect-four-desktop.exe" if os.name == "nt" else "connect-four-desktop"
-    target = DESKTOP_DIR / "src-tauri" / "target"
+    release = DESKTOP_DIR / "src-tauri" / "target" / "release"
     candidates = [
-        target / "release" / exe,
-        target / "debug" / exe,
-        target / "release" / "Connect Four",
-        target / "release" / "connect-four-desktop.app" / "Contents" / "MacOS" / "connect-four-desktop",
+        release / exe,
+        release / "Connect Four",
+        release / "connect-four-desktop.app" / "Contents" / "MacOS" / "connect-four-desktop",
+        release / "bundle" / "macos" / "Connect Four.app" / "Contents" / "MacOS" / "Connect Four",
+        release / "bundle" / "macos" / "Connect Four.app" / "Contents" / "MacOS" / "connect-four-desktop",
     ]
     for candidate in candidates:
         if candidate.is_file():
@@ -60,32 +69,49 @@ def find_tauri_binary():
 
 
 def run_gui():
-    """Launch the Tauri desktop GUI (or fall back to its dev runner)."""
+    """Launch the Tauri desktop GUI or its development runner."""
     binary = find_tauri_binary()
     if binary:
-        raise SystemExit(subprocess.call([str(binary)]))
+        print(f"Launching standalone Tauri binary: {binary}")
+        try:
+            returncode = subprocess.call([str(binary)])
+        except OSError as exc:
+            print(f"Error: could not launch {binary}: {exc}", file=sys.stderr)
+            sys.exit(1)
+        except KeyboardInterrupt:
+            sys.exit(130)
+        if returncode != 0:
+            print(f"Error: {binary} exited with code {returncode}.", file=sys.stderr)
+        raise SystemExit(returncode)
 
     if not DESKTOP_DIR.is_dir():
-        print(f"Error: desktop app directory not found at {DESKTOP_DIR}")
+        print(f"Error: desktop app directory not found at {DESKTOP_DIR}", file=sys.stderr)
         sys.exit(1)
 
     if not (DESKTOP_DIR / "node_modules").is_dir():
-        print("The desktop GUI dependencies are not installed yet.")
-        print("Run:")
-        print(f"  cd {DESKTOP_DIR} && npm install")
-        print("Then launch again with: python main.py --mode gui")
+        print("The desktop GUI dependencies are not installed yet.", file=sys.stderr)
+        print("Run one of:", file=sys.stderr)
+        print("  make install", file=sys.stderr)
+        print(f"  cd {DESKTOP_DIR} && npm install", file=sys.stderr)
+        print("Then launch again with: make gui (or python main.py --mode gui)", file=sys.stderr)
         sys.exit(1)
 
     npm = shutil.which("npm")
     if npm is None:
-        print("Error: npm was not found. Install Node.js to run the Tauri desktop GUI.")
+        print("Error: npm was not found. Install Node.js to run the Tauri desktop GUI.", file=sys.stderr)
         sys.exit(1)
 
-    print("Launching the Connect Four desktop app (npm run tauri dev)...")
+    print("No standalone production Tauri binary found; starting Vite and Tauri with npm run tauri dev...")
     try:
-        raise SystemExit(subprocess.call([npm, "run", "tauri", "dev"], cwd=str(DESKTOP_DIR)))
+        returncode = subprocess.call([npm, "run", "tauri", "dev"], cwd=str(DESKTOP_DIR))
     except KeyboardInterrupt:
         sys.exit(130)
+    except OSError as exc:
+        print(f"Error: could not run npm: {exc}", file=sys.stderr)
+        sys.exit(1)
+    if returncode != 0:
+        print(f"Error: npm run tauri dev exited with code {returncode}.", file=sys.stderr)
+    raise SystemExit(returncode)
 
 
 def interactive_choice():

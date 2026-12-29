@@ -8,7 +8,7 @@ after each task test the project. never delete the tests that don't pass. if all
 ## Run
 
 - One-command setup/run: `make` (creates local `venv/`, installs Python/npm/Rust deps with mirror fallbacks, launches desktop GUI). Other targets: `make tui`, `make pygame`, `make run MODE=tui`, `make install`, `make test`, `make build`, `make clean`.
-- Desktop GUI from repo root: `cd src && python main.py --mode gui`. It uses a prebuilt Tauri binary or `CONNECT_FOUR_TAURI_BIN` if present; otherwise runs `npm run tauri dev` from `desktop/` (requires `desktop/node_modules`).
+- Desktop GUI from repo root: `cd src && python main.py --mode gui`. It launches a production/release Tauri binary or `CONNECT_FOUR_TAURI_BIN` if present; debug binaries are ignored and otherwise it runs `npm run tauri dev` from `desktop/` (requires `desktop/node_modules`). `CONNECT_FOUR_TAURI_BIN` must point to a standalone production binary, not a dev/debug build that needs Vite.
 - Direct desktop dev: `cd desktop && npm install && npm run tauri dev`.
 - Desktop build: `cd desktop && npm run tauri build`.
 - TUI: `cd src && python main.py --mode tui` (must launch from `src/`; modules import each other as top-level `core`, `AI`, `tui`, `gui`, with no `__init__.py`).
@@ -44,5 +44,5 @@ after each task test the project. never delete the tests that don't pass. if all
 - Desktop TS: `cd desktop && npm run typecheck && npm run test && npm run build`.
 - Desktop Rust: `cd desktop/src-tauri && cargo check`.
 - Tauri smoke launch (Linux with display): `cd desktop && timeout 120s npm run tauri dev`; expect `Running target/debug/connect-four-desktop` with no startup error.
-- Python: `cd src && python -m py_compile *.py`; check launcher with `cd src && python main.py --help`.
+- Python: `venv/bin/python -m unittest discover -s tests -v`; `cd src && python -m py_compile *.py`; check launcher with `cd src && python main.py --help`.
 - Screenshot: `cd desktop && npm run screenshot`.

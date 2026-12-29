@@ -131,6 +131,7 @@ test: deps
 	cd desktop && $(NPM) run build
 	cd desktop/src-tauri && $(CARGO) check --locked
 	cd src && $(VENV_PYTHON) -m py_compile *.py
+	$(VENV_PYTHON) -m unittest discover -s tests -v
 
 build: deps
 	cd desktop && $(NPM) run tauri build
