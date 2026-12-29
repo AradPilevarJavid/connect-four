@@ -170,3 +170,38 @@ fn write_file(path: &Path, contents: &[u8]) -> Result<(), String> {
     }
     fs::write(path, contents).map_err(|err| format!("could not write {}: {err}", path.display()))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn wayland_identity_matches_packaged_and_local_desktop_entries() {
+        let config: serde_json::Value =
+            serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        let linux_config: serde_json::Value =
+            serde_json::from_str(include_str!("../tauri.linux.conf.json")).unwrap();
+        let template = include_str!("../linux/connect-four.desktop.hbs");
+        let local_entry = desktop_entry_contents();
+
+        assert_eq!(config["identifier"].as_str(), Some(APP_ID));
+        assert_eq!(config["app"]["enableGTKAppId"].as_bool(), Some(true));
+        assert_eq!(linux_config["productName"].as_str(), Some(APP_ID));
+
+        let startup_class = format!("StartupWMClass={APP_ID}");
+        let icon = format!("Icon={ICON_NAME}");
+        assert!(template.lines().any(|line| line == startup_class));
+        assert!(local_entry.lines().any(|line| line == startup_class));
+        assert!(local_entry.lines().any(|line| line == icon));
+    }
+
+    #[test]
+    fn embedded_icons_match_their_hicolor_sizes() {
+        for &(size, bytes) in ICONS {
+            assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n");
+            let width = u32::from_be_bytes(bytes[16..20].try_into().unwrap());
+            let height = u32::from_be_bytes(bytes[20..24].try_into().unwrap());
+            assert_eq!((width, height), (size, size));
+        }
+    }
+}

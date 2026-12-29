@@ -129,7 +129,7 @@ test: install-js install-rust
 	cd desktop && $(NPM) run lint
 	cd desktop && $(NPM) run test
 	cd desktop && $(NPM) run test:ui
-	cd desktop/src-tauri && $(CARGO) check --locked
+	cd desktop/src-tauri && $(CARGO) test --locked
 	cd src && $(PYTHON) -m py_compile *.py
 	$(PYTHON) -m unittest discover -s tests -v
 
