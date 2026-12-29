@@ -1,147 +1,193 @@
-# Connect Four – Terminal Edition with AI
+# Connect Four – Desktop & Terminal Edition with AI
 
-A classic Connect Four game for the terminal, featuring a **player vs. player** mode and a **player vs. computer** mode. The computer opponent is powered by a **Minimax algorithm with Alpha‑Beta pruning**, making it a challenging adversary.  
-Games can be saved and resumed, and each player has a limited thinking time for added excitement.
+![Connect Four desktop GUI](docs/gui.png)
 
----
-
-## 🎮 Features
-
-- **Two game modes**  
-  - Two-player hot‑seat mode  
-  - Play against the computer (AI)
-- **Smart AI opponent**  
-  - Minimax algorithm with Alpha‑Beta pruning  
-  - Depth‑limited search (adjustable)  
-  - Position evaluation based on connected patterns
-- **Save & load**  
-  - Save your game at any point to `savegame.json`  
-  - Resume later from the exact state
-- **Time limit**  
-  - Each player starts with 100 seconds  
-  - Running out of time means instant loss
-- **Colorful terminal display**  
-  - Red X’s and cyan O’s for better readability
-- **Cross‑platform** – works on Windows, Linux and macOS
+A classic Connect Four game with an elegant Tauri desktop interface, a terminal UI, and a legacy Pygame GUI. Play locally with a friend or take on the Minimax AI opponent with alpha-beta pruning. Games can be saved, resumed, and played under a 100-second-per-player clock.
 
 ---
 
-## 🚧 Roadmap
+## Features
+
+- **Three interfaces**
+  - Tauri 2 desktop app built with React, TypeScript, and Vite
+  - Standard-library terminal UI
+  - Legacy Pygame GUI
+- **Elegant desktop experience**
+  - Dark glass panels, ambient lighting, glossy coral/teal discs, and smooth drop animations
+  - Turn cards with live timers, detailed board states, win highlighting, and result overlay
+  - Keyboard support, focus rings, reduced-motion support, and responsive layout
+  - AI search runs in a Web Worker so the interface stays responsive
+- **Smart AI opponent**
+  - Minimax with alpha-beta pruning
+  - Iterative deepening with a depth-8 target and time budget in the desktop app
+  - Position evaluation based on connected windows and center control
+- **Save & load**
+  - Desktop app stores `savegame.json` in the OS app-data directory using the shared JSON schema
+  - Terminal and legacy Pygame interfaces keep using `savegame.json` in the current working directory
+  - Desktop can load saved 6×6 boards as well as standard 7×6 boards
+- **Time control**
+  - Each player starts with 100 seconds
+  - Running out of time loses immediately
+- **Cross-platform** – desktop app targets Windows, Linux, and macOS via Tauri
+
+---
+
+## Roadmap
+
 - [x] Player vs. Player mode
-- [x] Player vs. Minimax AI (Alpha‑Beta pruning)
+- [x] Player vs. Minimax AI (Alpha-Beta pruning)
 - [x] Save / load game state
 - [x] Time control
-- [ ] **Monte Carlo Tree Search (MCTS) AI opponent** – a new, self‑learning AI using random playouts, offering a different playstyle.
+- [ ] **Monte Carlo Tree Search (MCTS) AI opponent** – a new, self-learning AI using random playouts.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-├── src
-│   ├── AI.py       # AI logic (ConnectFourAI class)
-│   └── Main.py     # Game loop, UI, and saving/loading
-├── LICENSE         # Project license
-└── requirements.txt # Python dependencies (none required)
+├── desktop/                  # Tauri desktop app
+│   ├── src/                  # React + TypeScript UI
+│   │   ├── components/       # Board, player cards, menu, result modal
+│   │   └── game/             # Engine, AI, Web Worker, save bridge, tests
+│   ├── src-tauri/            # Rust/Tauri shell and save/load commands
+│   ├── scripts/screenshot.mjs
+│   ├── package.json
+│   └── vite.config.ts
+├── docs/gui.png              # README screenshot
+├── src/                      # Python implementations
+│   ├── core.py               # Board logic, Player dataclass, save/load
+│   ├── AI.py                 # Python minimax AI
+│   ├── tui.py                # Terminal interface
+│   ├── gui.py                # Legacy Pygame interface
+│   └── main.py               # Unified launcher
+├── LICENSE
+└── requirements.txt          # Empty (Pygame is optional and installed separately)
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
-### Prerequisites
+### Desktop GUI (Tauri) – recommended
 
-- Python 3.6 or higher (no external libraries needed)
+Prerequisites:
 
-### Run the game
+- Node.js 20+ and npm
+- Rust toolchain (`rustup`, `cargo`)
+- Tauri system dependencies for your OS (on Linux: WebKitGTK 4.1, GTK 3, and related build packages)
 
-1. **Clone the repository**  
-   ```bash
-   git clone https://github.com/AradPilevarJavid/connect-four
-   cd connect-four
-   ```
+Run the desktop app:
 
-2. **Start the game**  
-   Because the AI module is imported directly from the `src` folder, run the game from inside that directory:
-   ```bash
-   cd src
-   python Main.py
-   ```
-   (Alternatively, you can run `python -m src.Main` from the project root if you add an empty `__init__.py` to `src`.)
-
-3. **Choose a mode**  
-   - `1` for Two Players  
-   - `2` for Player vs Computer  
-   - `3` to continue a saved game (if a `savegame.json` exists)
-
----
-
-## 🕹️ How to Play
-
-- The board is **6 rows × 6 columns**.  
-- Columns are numbered **1 to 6** on the screen.  
-- On your turn, enter the column number where you want to drop your piece.  
-- The first player to connect **four pieces** in a row (horizontally, vertically, or diagonally) wins.  
-- If the board fills up without a winner, the game is a draw.
-
-**During a human turn** you can type:
-- `s` – save the game and quit  
-- `Ctrl+C` – interrupt the game; you’ll be asked if you want to save before leaving
-
----
-
-## 💾 Saving & Loading
-
-- The game state is stored in `savegame.json` in the project root (where you ran `Main.py`).  
-- You can quit and resume later by choosing option `3` in the main menu.  
-- The save includes the board, player names, symbols, remaining time, and whose turn it is.
-
----
-
-## 🧠 AI Details
-
-The computer opponent is implemented in `src/AI.py`. It uses:
-
-- **Minimax** with **Alpha‑Beta pruning** to search the game tree.  
-- A **depth limit** of **8** (adjustable – see below).  
-- An **evaluation function** that scores windows of 4 cells:
-  - 4 in a row → +100,000  
-  - 3 of your symbol + empty → +100  
-  - 2 of your symbol + empty → +10  
-  - 3 opponent symbols + empty → **–120** (defensive weight)  
-  - Centre column preference (multiplies by 6)
-
-### Changing the AI difficulty
-
-You can make the AI stronger or weaker by editing the search depth inside `src/AI.py`:
-
-```python
-def find_best_move(self, game, symbol):
-    # decrease the depth if you want to run the game faster
-    col, _ = self.minimax(game, 8, -math.inf, math.inf, True, symbol)
-    return col
+```bash
+cd desktop
+npm install
+npm run tauri dev
 ```
 
-- **Lower depth** (e.g. 4‑6) → faster, weaker AI  
-- **Higher depth** (e.g. 10‑12) → slower, stronger AI (may think longer)
+Build a release desktop app:
+
+```bash
+cd desktop
+npm run tauri build
+```
+
+You can also launch the desktop app from the Python launcher. It uses a prebuilt binary if one exists (or `CONNECT_FOUR_TAURI_BIN`), otherwise it runs `npm run tauri dev`:
+
+```bash
+cd src
+python main.py --mode gui
+```
+
+### Terminal UI
+
+The TUI uses only the Python standard library:
+
+```bash
+cd src
+python main.py --mode tui
+```
+
+### Legacy Pygame GUI
+
+Install Pygame first (it is not listed in `requirements.txt`):
+
+```bash
+pip install pygame
+cd src
+python main.py --mode pygame
+```
+
+Omit `--mode` to get an interactive menu with all three interfaces.
 
 ---
 
-## ⏱️ Time Control
+## How to Play
 
-Each player starts with **100 seconds** (configurable in the `Player` dataclass inside `Main.py`).  
-The clock runs only during a player’s turn. If a player’s time reaches 0, they lose immediately.
+- **Desktop board:** standard **7 columns × 6 rows** by default. Saved games with other dimensions, such as the Python TUI's 6×6 board, still load and render correctly.
+- **Python TUI / core:** 6 rows × 6 columns; columns are 1-indexed in the terminal.
+- Click or tap a column to drop a disc, or use the keyboard:
+  - `←` / `→` choose a column
+  - `Enter` or `Space` drop the disc
+  - `1`–`7` quick-drop in that column
+  - `S` save the game
+  - `Esc` save and return to the menu
+- The first player to connect four discs horizontally, vertically, or diagonally wins.
+- If the board fills without a winner, the game is a draw.
 
 ---
 
-## 📄 License
+## Saving & Loading
+
+- **Desktop app:** saves to the OS app-data directory under `com.connectfour.desktop`, for example:
+  - Linux: `~/.local/share/com.connectfour.desktop/savegame.json`
+  - macOS: `~/Library/Application Support/com.connectfour.desktop/savegame.json`
+  - Windows: `%APPDATA%\com.connectfour.desktop\savegame.json`
+- **Python TUI / legacy Pygame:** saves to `savegame.json` in the current working directory (usually `src/savegame.json` when launched from `src/`).
+- The JSON schema is shared: board dimensions, cells, player names/symbols, remaining time, and current turn index.
+
+---
+
+## AI Details
+
+The AI lives in both `src/AI.py` and `desktop/src/game/ai.ts`, using the same evaluation ideas:
+
+- Minimax with alpha-beta pruning
+- Target depth 8; the desktop engine uses iterative deepening with a time budget so the UI stays responsive
+- Evaluation windows:
+  - 4 in a row → +100,000
+  - 3 own discs + empty → +100
+  - 2 own discs + 2 empty → +10
+  - 3 opponent discs + empty → -120
+  - Center-column preference
+
+---
+
+## Development & Verification
+
+```bash
+cd desktop
+npm run typecheck
+npm run test          # Vitest engine + AI tests
+npm run build
+npm run tauri build   # optional full desktop bundle
+
+cd ../src
+python -m py_compile *.py
+```
+
+Regenerate the README screenshot (uses Playwright + system Chromium; override with `CHROMIUM_PATH` if needed):
+
+```bash
+cd desktop
+npm run screenshot    # writes ../docs/gui.png
+```
+
+---
+
+## License
 
 This project is licensed under the terms of the [LICENSE](LICENSE) file included in the repository.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-
----
-
-Enjoy the game! 🎉
