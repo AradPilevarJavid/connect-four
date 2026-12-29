@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import type { MatchResult, PlayerState } from "../game/types";
 import { HomeIcon, RestartIcon, SparkIcon, TrophyIcon } from "./Icons";
 
@@ -14,6 +15,12 @@ export default function GameOverModal({
   onRestart,
   onMenu,
 }: GameOverModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
   const isDraw = result.kind === "draw";
   const winner = !isDraw
     ? players.find((player) => player.symbol === result.symbol) ?? players[0]
@@ -37,7 +44,8 @@ export default function GameOverModal({
       : "Four in a row — a beautifully timed finish.";
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={title}>
+    <dialog className="modal-backdrop" ref={dialogRef} aria-label={title}
+      onCancel={(event) => { event.preventDefault(); onMenu(); }}>
       <div className="modal-card">
         <div className={`modal-emblem${winner ? ` disc-${winner.symbol}` : " draw"}`}>
           {isDraw ? <SparkIcon width={30} height={30} /> : <TrophyIcon width={30} height={30} />}
@@ -57,6 +65,6 @@ export default function GameOverModal({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

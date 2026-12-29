@@ -650,7 +650,8 @@ kbd {
 
 .board-labels {
   width: 100%;
-  padding: 0 var(--frame-pad);
+  max-width: 610px;
+  padding: 0 calc(var(--frame-pad) + 1px);
   display: grid;
   gap: var(--cell-gap);
 }
@@ -1112,13 +1113,26 @@ kbd {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+}
+
+.modal-backdrop[open] {
   display: grid;
   place-items: center;
   padding: 24px;
   background: rgba(3, 6, 16, 0.64);
   backdrop-filter: blur(9px);
   animation: fadeIn 0.25s ease both;
+}
+
+.modal-backdrop::backdrop {
+  background: transparent;
 }
 
 @keyframes fadeIn {
@@ -1225,7 +1239,8 @@ kbd {
     align-content: center;
   }
 
-  .board-frame {
+  .board-frame,
+  .board-labels {
     max-width: 560px;
   }
 }

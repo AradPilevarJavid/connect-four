@@ -353,6 +353,10 @@ export default function App() {
         void handleMenu();
         return;
       }
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.closest("button:not(.column-btn), input, select, textarea, a[href]")
+      ) return;
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         const delta = event.key === "ArrowLeft" ? -1 : 1;

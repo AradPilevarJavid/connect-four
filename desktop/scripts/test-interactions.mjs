@@ -195,6 +195,30 @@ try {
   await page.mouse.move(col5.x, col5.middle);
   await waitForActive(page, 4);
 
+  await page.getByRole("button", { name: "Save" }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("status").filter({ hasText: "Game saved" }).waitFor();
+  assert.equal(await page.locator(".cell .disc:not(.ghost)").count(), 2);
+  await page.getByRole("button", { name: "Menu" }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByTestId("mode-two-player").click();
+
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  for (const key of ["1", "2", "1", "2", "1", "2", "1"]) {
+    await page.keyboard.press(key);
+  }
+  await page.getByRole("dialog", { name: "Player 1 wins!" }).waitFor();
+  assert.equal(await page.locator(".cell.winning").count(), 4);
+  assert.ok(await page.locator(".dropping").evaluate(
+    (disc) => parseFloat(getComputedStyle(disc).animationDuration) < 0.001,
+  ));
+  await page.keyboard.press("Enter");
+  await page.getByRole("dialog").waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".cell .disc:not(.ghost)").count(), 0);
+  await page.setViewportSize({ width: 1280, height: 840 });
+
   await page.reload({ waitUntil: "networkidle" });
   await page.click('[data-testid="mode-computer"]');
   await page.waitForSelector(".board-frame");
