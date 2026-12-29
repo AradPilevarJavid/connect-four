@@ -47,7 +47,8 @@ A classic Connect Four game with an elegant Tauri desktop interface, a terminal 
 │   ├── src/                  # React + TypeScript UI
 │   │   ├── components/       # Board, player cards, menu, result modal
 │   │   └── game/             # Engine, AI, Web Worker, save bridge, tests
-│   ├── src-tauri/            # Rust/Tauri shell and save/load commands
+│   ├── src-tauri/            # Rust/Tauri shell, icons, Linux desktop integration
+│   ├── public/favicon.svg    # In-app/browser logo matching the app icon
 │   ├── scripts/screenshot.mjs
 │   ├── package.json
 │   └── vite.config.ts
@@ -111,6 +112,19 @@ Build a release desktop app:
 cd desktop
 npm run tauri build
 ```
+
+Regenerate the desktop app icons (PNG, ICO, ICNS) from the source logo:
+
+```bash
+cd desktop
+npm run icons          # reads src-tauri/app-icon.svg
+```
+
+### Desktop icon and Linux integration
+
+- The icon set is generated from `desktop/src-tauri/app-icon.svg`, which mirrors the in-app 2×2 glossy disc brand mark and `desktop/public/favicon.svg`.
+- On Linux the window uses the Wayland app ID `com.connectfour.desktop`. The packaged `.deb` installs `com.connectfour.desktop.desktop` with `Icon=connect-four-desktop` and hicolor icons, so compositors such as Hyprland, KDE, and GNOME can match the window to its launcher icon.
+- Development and unpackaged builds install the same desktop entry and icons into the user XDG data directory (`~/.local/share/applications` and `~/.local/share/icons/hicolor`) on startup when no packaged entry exists.
 
 You can also launch the desktop app from the Python launcher (used by `make` and `make gui`):
 

@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:ui": "npm run build && node scripts/test-interactions.mjs",
-    "screenshot": "npm run build && node scripts/screenshot.mjs"
+    "screenshot": "npm run build && node scripts/screenshot.mjs",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.8",

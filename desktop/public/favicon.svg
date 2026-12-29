@@ -1,23 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1b2d6b"/>
-      <stop offset="1" stop-color="#0a1337"/>
+      <stop offset="0.5" stop-color="#101b4b"/>
+      <stop offset="1" stop-color="#080f2c"/>
     </linearGradient>
-    <radialGradient id="coral" cx="35%" cy="28%" r="75%">
+    <radialGradient id="sheen" cx="28%" cy="12%" r="80%">
+      <stop offset="0" stop-color="#6c86ff" stop-opacity="0.4"/>
+      <stop offset="0.55" stop-color="#6c86ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="34%" cy="28%" r="74%">
       <stop offset="0" stop-color="#ffd3cc"/>
-      <stop offset="0.45" stop-color="#ff5f6d"/>
+      <stop offset="0.18" stop-color="#ff8b84"/>
+      <stop offset="0.46" stop-color="#ff5765"/>
+      <stop offset="0.68" stop-color="#da2f4f"/>
       <stop offset="1" stop-color="#a5193c"/>
     </radialGradient>
-    <radialGradient id="cyan" cx="35%" cy="28%" r="75%">
+    <radialGradient id="teal" cx="34%" cy="28%" r="74%">
       <stop offset="0" stop-color="#e3fffc"/>
-      <stop offset="0.45" stop-color="#2fe6d6"/>
+      <stop offset="0.18" stop-color="#8ffaf1"/>
+      <stop offset="0.46" stop-color="#37e4d5"/>
+      <stop offset="0.68" stop-color="#13b6b6"/>
       <stop offset="1" stop-color="#087384"/>
     </radialGradient>
+    <radialGradient id="gloss" cx="35%" cy="30%" r="55%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <circle cx="21" cy="21" r="10" fill="url(#coral)"/>
-  <circle cx="43" cy="21" r="10" fill="url(#cyan)"/>
-  <circle cx="21" cy="43" r="10" fill="url(#cyan)"/>
-  <circle cx="43" cy="43" r="10" fill="url(#coral)"/>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#sheen)"/>
+  <rect x="7" y="7" width="498" height="498" rx="109" fill="none" stroke="#94afff" stroke-opacity="0.3" stroke-width="4"/>
+
+  <!-- Top-left: coral X -->
+  <g transform="translate(164 164)">
+    <circle r="90" fill="#060b1c" opacity="0.55"/>
+    <circle r="84" fill="url(#coral)"/>
+    <circle r="84" fill="url(#gloss)"/>
+    <circle r="83" fill="none" stroke="#4f0014" stroke-opacity="0.35" stroke-width="4"/>
+    <ellipse cx="-30" cy="-47" rx="20" ry="12" transform="rotate(-28 -30 -47)" fill="#ffffff" opacity="0.78"/>
+  </g>
+
+  <!-- Top-right: teal O -->
+  <g transform="translate(348 164)">
+    <circle r="90" fill="#060b1c" opacity="0.55"/>
+    <circle r="84" fill="url(#teal)"/>
+    <circle r="84" fill="url(#gloss)"/>
+    <circle r="83" fill="none" stroke="#002a34" stroke-opacity="0.35" stroke-width="4"/>
+    <ellipse cx="-30" cy="-47" rx="20" ry="12" transform="rotate(-28 -30 -47)" fill="#ffffff" opacity="0.78"/>
+  </g>
+
+  <!-- Bottom-left: teal O -->
+  <g transform="translate(164 348)">
+    <circle r="90" fill="#060b1c" opacity="0.55"/>
+    <circle r="84" fill="url(#teal)"/>
+    <circle r="84" fill="url(#gloss)"/>
+    <circle r="83" fill="none" stroke="#002a34" stroke-opacity="0.35" stroke-width="4"/>
+    <ellipse cx="-30" cy="-47" rx="20" ry="12" transform="rotate(-28 -30 -47)" fill="#ffffff" opacity="0.78"/>
+  </g>
+
+  <!-- Bottom-right: coral X -->
+  <g transform="translate(348 348)">
+    <circle r="90" fill="#060b1c" opacity="0.55"/>
+    <circle r="84" fill="url(#coral)"/>
+    <circle r="84" fill="url(#gloss)"/>
+    <circle r="83" fill="none" stroke="#4f0014" stroke-opacity="0.35" stroke-width="4"/>
+    <ellipse cx="-30" cy="-47" rx="20" ry="12" transform="rotate(-28 -30 -47)" fill="#ffffff" opacity="0.78"/>
+  </g>
 </svg>

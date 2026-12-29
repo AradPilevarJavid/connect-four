@@ -25,12 +25,16 @@ after each task test the project. never delete the tests that don't pass. if all
 - `desktop/src/` – React/TS frontend; `game/engine.ts` and `game/ai.ts` mirror Python rules/AI; `game/ai.worker.ts` runs AI off the UI thread; `game/*.test.ts` are Vitest tests.
 - `desktop/src-tauri/` – Rust/Tauri shell; commands `has_save`, `load_save`, `save_game` write `savegame.json` in the OS app-data dir (`~/.local/share/com.connectfour.desktop/savegame.json` on Linux).
 - `desktop/scripts/screenshot.mjs` – Playwright script that builds/serves the frontend, plays a scripted game, and writes `docs/gui.png`.
+- `desktop/src-tauri/app-icon.svg` – master app icon (2×2 coral/teal discs matching the in-app brand mark); `npm run icons` regenerates `desktop/src-tauri/icons/` (PNG/ICO/ICNS); `desktop/public/favicon.svg` mirrors it.
+- `desktop/src-tauri/tauri.linux.conf.json` + `desktop/src-tauri/linux/connect-four.desktop.hbs` – Linux-only product name override so the bundled desktop entry is `com.connectfour.desktop.desktop`, with `Name=Connect Four` preserved in the template.
+- `desktop/src-tauri/src/linux_desktop.rs` – sets GLib program name to `com.connectfour.desktop` before GTK starts (Wayland app ID) and installs a user desktop entry plus hicolor icons for dev/unpackaged Linux builds.
 
 ## Gotchas
 
 - Desktop GUI default board is **7x6**; Python TUI/core default is **6x6**. Saved files carry `rows`/`cols`; desktop loads both, while Python core uses saved dimensions.
 - Two save locations with the same JSON schema: Tauri app-data dir vs CWD-relative `savegame.json` for Python TUI/Pygame (root and `src/savegame.json` both exist in repo; both gitignored).
 - Frontend has a browser fallback (localStorage instead of Tauri `invoke`) so Vite preview/Playwright screenshot works without Tauri.
+- Linux icon matching: GTK3 sends GLib's program name as the Wayland `app_id`, so `linux_desktop::prepare()` sets it before Tauri starts. The desktop entry basename and `StartupWMClass` must both be `com.connectfour.desktop`; `Icon=connect-four-desktop` resolves to `hicolor/*/apps/connect-four-desktop.png`.
 - `requirements.txt` contains `pygame>=2.5` (used only by `--mode pygame`); `make` installs Python deps into local `venv/`.
 - Makefile mirrors: PyPI primary `https://mirror-pypi.runflare.com/simple`, fallback `https://mirror.iranserver.com/pypi/simple`; npm primary `https://mirror-npm.runflare.com`, fallbacks `https://mirrors.pardisco.co/npm`, `https://mirror.iranserver.com/npm`; Cargo uses default config first, then per-command `--config` fallbacks (`https://cargo.hyperclouds.ir/crates.io-index.git`, `https://index.rust-meetup.ir/`) without touching `~/.cargo/config.toml`.
 - `Makefile` is at repo root; dependency stamps live in gitignored paths (`venv/.requirements-installed`, `desktop/node_modules/.deps-installed`, `desktop/src-tauri/target/.cargo-fetched`).
@@ -44,6 +48,7 @@ after each task test the project. never delete the tests that don't pass. if all
 - Desktop TS: `cd desktop && npm run typecheck && npm run test && npm run build`.
 - Desktop UI interactions (Chromium required): `cd desktop && npm run test:ui`; use the same focus/pointer behavior in the real Tauri app when changing board selection.
 - Desktop Rust: `cd desktop/src-tauri && cargo check`.
+- Desktop icons: `cd desktop && npm run icons` (regenerates all icon formats from `src-tauri/app-icon.svg`).
 - Tauri smoke launch (Linux with display): `cd desktop && timeout 120s npm run tauri dev`; expect `Running target/debug/connect-four-desktop` with no startup error.
 - Python: `venv/bin/python -m unittest discover -s tests -v`; `cd src && python -m py_compile *.py`; check launcher with `cd src && python main.py --help`.
 - Screenshot: `cd desktop && npm run screenshot`.

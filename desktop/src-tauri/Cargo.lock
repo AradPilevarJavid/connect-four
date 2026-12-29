@@ -320,6 +320,7 @@ dependencies = [
 name = "connect-four-desktop"
 version = "1.0.0"
 dependencies = [
+ "glib",
  "serde",
  "serde_json",
  "tauri",

@@ -2,6 +2,9 @@ use std::fs;
 use std::path::PathBuf;
 use tauri::{AppHandle, Manager};
 
+#[cfg(target_os = "linux")]
+mod linux_desktop;
+
 const SAVE_FILE: &str = "savegame.json";
 
 fn save_path(app: &AppHandle) -> Result<PathBuf, String> {
@@ -43,6 +46,9 @@ fn save_game(app: AppHandle, data: String) -> Result<String, String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[cfg(target_os = "linux")]
+    linux_desktop::prepare();
+
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![has_save, load_save, save_game])
         .run(tauri::generate_context!())
