@@ -1,21 +1,50 @@
-name: Checks and release
+name: CI
 
 on:
   pull_request:
   push:
     branches: [master]
-    tags: ['v*']
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      needs-build: ${{ steps.diff.outputs.needs-build }}
+    steps:
+      - uses: actions/checkout@v6
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch')
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          needs_build=true
+          if [[ "$EVENT" == pull_request ]]; then
+            base=$(git merge-base "$PR_BASE" "$PR_HEAD") || base=
+            needs_build=$(python3 .github/scripts/needs-build.py "$base" "$PR_HEAD")
+          elif [[ "$EVENT" == push && "$REF_TYPE" == branch ]]; then
+            needs_build=$(python3 .github/scripts/needs-build.py "$BEFORE" "$GITHUB_SHA")
+          fi
+          echo "needs-build=$needs_build" >> "$GITHUB_OUTPUT"
+
   python:
+    needs: changes
+    if: needs.changes.outputs.needs-build == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -29,6 +58,8 @@ jobs:
       - run: python -m unittest discover -s tests -v
 
   desktop:
+    needs: changes
+    if: needs.changes.outputs.needs-build == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -65,141 +96,3 @@ jobs:
         working-directory: desktop/src-tauri
       - run: cargo test --locked
         working-directory: desktop/src-tauri
-
-  installers:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [python, desktop]
-    runs-on: ${{ matrix.runner }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: ubuntu-24.04
-            name: linux-x64
-            target: x86_64-unknown-linux-gnu
-            bundles: deb,rpm,appimage
-          - runner: windows-2025
-            name: windows-x64
-            target: x86_64-pc-windows-msvc
-            bundles: nsis
-          - runner: macos-15
-            name: macos-universal
-            target: universal-apple-darwin
-            bundles: dmg
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: desktop/package-lock.json
-      - name: Verify release version
-        working-directory: desktop
-        shell: bash
-        run: |
-          node --input-type=module - <<'JS'
-          import { readFileSync } from "node:fs";
-          const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-          const version = json("package.json").version;
-          const manifest = readFileSync("src-tauri/Cargo.toml", "utf8");
-          const cargo = manifest.match(/^version\s*=\s*"([^"]+)"/m)?.[1];
-          if (process.env.GITHUB_REF_NAME !== `v${version}` ||
-              json("src-tauri/tauri.conf.json").version !== version || cargo !== version) {
-            throw new Error("The tag, npm package, Tauri config, and Cargo manifest versions must match.");
-          }
-          JS
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: desktop/src-tauri
-          key: ${{ matrix.target }}
-      - name: Install Linux packaging dependencies
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libfuse2t64
-      - name: Install both macOS Rust targets
-        if: runner.os == 'macOS'
-        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
-      - run: npm ci
-        working-directory: desktop
-      - name: Build native installers
-        working-directory: desktop
-        env:
-          APPLE_SIGNING_IDENTITY: ${{ runner.os == 'macOS' && '-' || '' }}
-        run: npm run tauri build -- --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} -- --locked
-      - name: Stage installers
-        shell: bash
-        run: |
-          mkdir release-assets
-          bundle="desktop/src-tauri/target/${{ matrix.target }}/release/bundle"
-          shopt -s nullglob
-          case "${{ matrix.name }}" in
-            linux-x64)
-              deb=("$bundle"/deb/*.deb)
-              rpm=("$bundle"/rpm/*.rpm)
-              appimage=("$bundle"/appimage/*.AppImage)
-              test "${#deb[@]}" -eq 1
-              test "${#rpm[@]}" -eq 1
-              test "${#appimage[@]}" -eq 1
-              cp -- "${deb[@]}" "${rpm[@]}" "${appimage[@]}" release-assets/
-              ;;
-            windows-x64)
-              windows=("$bundle"/nsis/*-setup.exe)
-              test "${#windows[@]}" -eq 1
-              cp -- "${windows[@]}" release-assets/
-              ;;
-            macos-universal)
-              macos=("$bundle"/dmg/*.dmg)
-              test "${#macos[@]}" -eq 1
-              cp -- "${macos[@]}" release-assets/
-              ;;
-          esac
-      - uses: actions/upload-artifact@v6
-        with:
-          name: ${{ matrix.name }}
-          if-no-files-found: error
-          path: release-assets/*
-
-  publish:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: installers
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v7
-        with:
-          path: installers
-      - name: Collect installers and compute SHA-256 checksums
-        shell: bash
-        run: |
-          mkdir release-assets
-          shopt -s nullglob
-          deb=(installers/linux-x64/*.deb)
-          rpm=(installers/linux-x64/*.rpm)
-          appimage=(installers/linux-x64/*.AppImage)
-          windows=(installers/windows-x64/*-setup.exe)
-          macos=(installers/macos-universal/*.dmg)
-          for count in "${#deb[@]}" "${#rpm[@]}" "${#appimage[@]}" "${#windows[@]}" "${#macos[@]}"; do
-            test "$count" -eq 1
-          done
-          cp -- "${deb[@]}" "${rpm[@]}" "${appimage[@]}" "${windows[@]}" "${macos[@]}" release-assets/
-          cd release-assets
-          sha256sum -- * > SHA256SUMS
-      - name: Publish GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          notes="docs/releases/${GITHUB_REF_NAME}.md"
-          if [[ -f "$notes" ]]; then
-            gh release create "$GITHUB_REF_NAME" release-assets/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$notes"
-          else
-            gh release create "$GITHUB_REF_NAME" release-assets/* --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
-          fi

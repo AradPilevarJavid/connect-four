@@ -23,4 +23,8 @@ To refresh the README GIF, install FFmpeg and run `npm run preview:gif` from `de
 
 Keep the version in `desktop/package.json`, `desktop/package-lock.json`, `desktop/src-tauri/Cargo.toml`, `desktop/src-tauri/Cargo.lock`, and `desktop/src-tauri/tauri.conf.json` aligned. Update `CHANGELOG.md` and add a matching note in `docs/releases/`.
 
-A pushed `vX.Y.Z` tag runs the checks and builds Debian, Fedora, AppImage, Windows, and macOS installers from the tagged commit. The publish job validates that all expected installers are present, creates `SHA256SUMS`, and uploads the release. Verify the signed or unsigned installation experience on each platform before announcing a release.
+A pushed `vX.Y.Z` tag starts the release workflow. Tags that change only Markdown, or point to the same tree as the preceding version tag, publish release notes while keeping the latest installer release in place. The preceding version tag is selected from the tagged commit's first-parent history.
+
+Other tags, including the first release, run CI on the tagged commit and build Debian, Fedora, AppImage, Windows, and macOS installers. The tag must match the app version for installer builds. The publish job requires all five installers and includes `SHA256SUMS`.
+
+Pull requests and pushes to `master` skip the test jobs for Markdown-only changes. A manual CI run always executes the full suite.
