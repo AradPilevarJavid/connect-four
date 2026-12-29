@@ -33,7 +33,7 @@ help:
 	@echo "  make gui             Install and run the Tauri desktop app"
 	@echo "  make tui             Install and run the terminal UI"
 	@echo "  make pygame          Install and run the legacy Pygame GUI"
-	@echo "  make test            Run TypeScript, Rust, and Python checks"
+	@echo "  make test            Run TypeScript, UI, Rust, and Python checks"
 	@echo "  make build           Build the desktop app"
 	@echo "  make clean           Remove venv and frontend build output"
 	@echo "  make distclean       Also remove node_modules and Cargo target"
@@ -129,6 +129,7 @@ test: deps
 	cd desktop && $(NPM) run typecheck
 	cd desktop && $(NPM) run test
 	cd desktop && $(NPM) run build
+	cd desktop && $(NPM) run test:ui
 	cd desktop/src-tauri && $(CARGO) check --locked
 	cd src && $(VENV_PYTHON) -m py_compile *.py
 	$(VENV_PYTHON) -m unittest discover -s tests -v

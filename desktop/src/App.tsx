@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import Board from "./components/Board";
+import Board, { type SelectionSource } from "./components/Board";
 import GameOverModal from "./components/GameOverModal";
 import MenuScreen from "./components/MenuScreen";
 import PlayerCard from "./components/PlayerCard";
@@ -35,9 +35,10 @@ export default function App() {
   const [loadingSave, setLoadingSave] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [lastMove, setLastMove] = useState<Coord | null>(null);
-  const [selectedCol, setSelectedCol] = useState(3);
-  const [hoverCol, setHoverCol] = useState<number | null>(null);
+  const [activeCol, setActiveCol] = useState(3);
+  const [selectionSource, setSelectionSource] = useState<SelectionSource>("pointer");
 
+  const activeColRef = useRef(3);
   const gameRef = useRef<GameState | null>(null);
   const resultRef = useRef<MatchResult | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -116,6 +117,14 @@ export default function App() {
   const applyMoveRef = useRef(applyMove);
   applyMoveRef.current = applyMove;
 
+  const setActiveColumn = useCallback((col: number, source: SelectionSource) => {
+    const current = gameRef.current;
+    if (!current || col < 0 || col >= current.cols) return;
+    activeColRef.current = col;
+    setActiveCol(col);
+    setSelectionSource(source);
+  }, []);
+
   const openGame = useCallback((mode: GameMode) => {
     const fresh = createGame(mode);
     gameRef.current = fresh;
@@ -124,10 +133,9 @@ export default function App() {
     setResult(null);
     setLastMove(null);
     setAiThinking(false);
-    setHoverCol(null);
-    setSelectedCol(Math.floor(fresh.cols / 2));
+    setActiveColumn(Math.floor(fresh.cols / 2), "pointer");
     setScreen("playing");
-  }, []);
+  }, [setActiveColumn]);
 
   const handleSave = useCallback(
     async (silent = false) => {
@@ -164,7 +172,6 @@ export default function App() {
     setResult(null);
     setAiThinking(false);
     setLastMove(null);
-    setHoverCol(null);
     setScreen("menu");
     try {
       setHasSave(await hasSavedGame());
@@ -189,8 +196,7 @@ export default function App() {
       setResult(null);
       setLastMove(null);
       setAiThinking(false);
-      setHoverCol(null);
-      setSelectedCol(Math.floor(loaded.cols / 2));
+      setActiveColumn(Math.floor(loaded.cols / 2), "pointer");
       setScreen("playing");
       if (isFull(loaded.board)) {
         commitResult({ kind: "draw", cells: [] });
@@ -200,7 +206,7 @@ export default function App() {
     } finally {
       setLoadingSave(false);
     }
-  }, [commitResult, showToast]);
+  }, [commitResult, setActiveColumn, showToast]);
 
   const handleRestart = useCallback(() => {
     const mode: GameMode = gameRef.current?.players.some((player) => player.is_computer)
@@ -317,15 +323,14 @@ export default function App() {
       !aiThinking &&
       !game.players[game.current_player_index].is_computer,
   );
-  const activeCol = hoverCol ?? selectedCol;
 
   const handleDrop = useCallback(
     (col: number) => {
-      setSelectedCol(col);
+      setActiveColumn(col, "pointer");
       if (!isHumanTurn) return;
       applyMoveRef.current(col, false);
     },
-    [isHumanTurn],
+    [isHumanTurn, setActiveColumn],
   );
 
   useEffect(() => {
@@ -350,13 +355,9 @@ export default function App() {
       }
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
-        setHoverCol(null);
-        setSelectedCol((previous) =>
-          Math.min(
-            current.cols - 1,
-            Math.max(0, previous + (event.key === "ArrowLeft" ? -1 : 1)),
-          ),
-        );
+        const delta = event.key === "ArrowLeft" ? -1 : 1;
+        const next = Math.min(current.cols - 1, Math.max(0, activeColRef.current + delta));
+        setActiveColumn(next, "keyboard");
         return;
       }
       if (event.key === "s" || event.key === "S") {
@@ -366,21 +367,21 @@ export default function App() {
       }
       if (isHumanTurn && (event.key === "Enter" || event.key === " ")) {
         event.preventDefault();
-        applyMoveRef.current(selectedCol, false);
+        applyMoveRef.current(activeColRef.current, false);
         return;
       }
       if (isHumanTurn && /^[1-9]$/.test(event.key)) {
         const col = Number(event.key) - 1;
         if (col < current.cols) {
           event.preventDefault();
-          setSelectedCol(col);
+          setActiveColumn(col, "keyboard");
           applyMoveRef.current(col, false);
         }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [screen, isHumanTurn, selectedCol, handleMenu, handleSave]);
+  }, [screen, isHumanTurn, handleMenu, handleSave, setActiveColumn]);
 
   const hasComputer = game?.players.some((player) => player.is_computer) ?? false;
 
@@ -457,8 +458,8 @@ export default function App() {
             <Board
               game={game}
               activeCol={activeCol}
-              hoverCol={hoverCol}
-              onHoverCol={setHoverCol}
+              selectionSource={selectionSource}
+              onActiveColChange={setActiveColumn}
               onDrop={handleDrop}
               isHumanTurn={isHumanTurn}
               lastMove={lastMove}

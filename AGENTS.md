@@ -42,6 +42,7 @@ after each task test the project. never delete the tests that don't pass. if all
 
 - Full suite via Make: `make test` (also `make install` to verify dependency setup).
 - Desktop TS: `cd desktop && npm run typecheck && npm run test && npm run build`.
+- Desktop UI interactions (Chromium required): `cd desktop && npm run test:ui`; use the same focus/pointer behavior in the real Tauri app when changing board selection.
 - Desktop Rust: `cd desktop/src-tauri && cargo check`.
 - Tauri smoke launch (Linux with display): `cd desktop && timeout 120s npm run tauri dev`; expect `Running target/debug/connect-four-desktop` with no startup error.
 - Python: `venv/bin/python -m unittest discover -s tests -v`; `cd src && python -m py_compile *.py`; check launcher with `cd src && python main.py --help`.
