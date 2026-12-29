@@ -8,7 +8,6 @@ import pygame
 import sys
 import threading
 import copy
-import math
 import os
 
 from core import ConnectFour, Player

@@ -9,3 +9,15 @@ desktop/src-tauri/target/
 desktop/src-tauri/gen/
 
 desktop/.benchmark/
+
+# Local tooling, credentials, and packaging output
+.ruff_cache/
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+/release-assets/
+/installers/

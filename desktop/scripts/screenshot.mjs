@@ -1,78 +1,15 @@
-import { spawn } from "node:child_process";
-import { existsSync, mkdirSync } from "node:fs";
-import os from "node:os";
+import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright-core";
+import { openBrowserPreview } from "./browser-preview.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const desktopDir = path.resolve(__dirname, "..");
-const outputPath = path.resolve(desktopDir, "..", "docs", "gui.png");
-const port = 4173;
-const url = `http://127.0.0.1:${port}/`;
-
+const outputPath = fileURLToPath(new URL("../../docs/gui.png", import.meta.url));
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function findChromium() {
-  const candidates = [
-    process.env.CHROMIUM_PATH,
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-    "/usr/bin/google-chrome",
-    path.join(
-      os.homedir(),
-      ".cache/ms-playwright/chromium-1260/chrome-linux64/chrome",
-    ),
-    path.join(
-      os.homedir(),
-      ".cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell",
-    ),
-  ].filter(Boolean);
-  return candidates.find((candidate) => existsSync(candidate));
-}
-
-async function waitForServer(target) {
-  for (let attempt = 0; attempt < 150; attempt += 1) {
-    try {
-      const response = await fetch(target);
-      if (response.ok) return;
-    } catch {
-      // Server is still starting.
-    }
-    await delay(200);
-  }
-  throw new Error("Timed out waiting for the preview server.");
-}
-
-const executablePath = findChromium();
-if (!executablePath) {
-  throw new Error("Could not find Chromium. Set CHROMIUM_PATH to a Chromium executable.");
-}
-
 mkdirSync(path.dirname(outputPath), { recursive: true });
 
-const server = spawn(
-  "npm",
-  ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port), "--strictPort"],
-  { cwd: desktopDir, stdio: ["ignore", "pipe", "pipe"] },
-);
-let serverLog = "";
-server.stdout.on("data", (chunk) => {
-  serverLog += chunk.toString();
-});
-server.stderr.on("data", (chunk) => {
-  serverLog += chunk.toString();
-});
-
-let browser;
+const preview = await openBrowserPreview();
 try {
-  await waitForServer(url);
-
-  browser = await chromium.launch({
-    executablePath,
-    headless: true,
-    args: ["--no-sandbox", "--disable-dev-shm-usage", "--force-color-profile=srgb"],
-  });
+  const { browser, url } = preview;
   const context = await browser.newContext({
     viewport: { width: 1280, height: 840 },
     deviceScaleFactor: 2,
@@ -95,10 +32,6 @@ try {
   await delay(400);
   await page.screenshot({ path: outputPath, type: "png" });
   console.log(`Saved screenshot to ${outputPath}`);
-} catch (error) {
-  if (serverLog.trim()) console.error(serverLog);
-  throw error;
 } finally {
-  if (browser) await browser.close();
-  server.kill("SIGTERM");
+  await preview.close();
 }

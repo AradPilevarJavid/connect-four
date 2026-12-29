@@ -125,14 +125,13 @@ tui: deps
 pygame: deps
 	@cd src && $(VENV_PYTHON) main.py --mode pygame
 
-test: deps
-	cd desktop && $(NPM) run typecheck
+test: install-js install-rust
+	cd desktop && $(NPM) run lint
 	cd desktop && $(NPM) run test
-	cd desktop && $(NPM) run build
 	cd desktop && $(NPM) run test:ui
 	cd desktop/src-tauri && $(CARGO) check --locked
-	cd src && $(VENV_PYTHON) -m py_compile *.py
-	$(VENV_PYTHON) -m unittest discover -s tests -v
+	cd src && $(PYTHON) -m py_compile *.py
+	$(PYTHON) -m unittest discover -s tests -v
 
 build: deps
 	cd desktop && $(NPM) run tauri build

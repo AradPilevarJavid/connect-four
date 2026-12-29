@@ -8,7 +8,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-from core import ConnectFour, Player  # ensure core.py is in the same directory
 
 DESKTOP_DIR = Path(__file__).resolve().parent.parent / "desktop"
 
@@ -23,7 +22,7 @@ def run_pygame():
     """Launch the legacy Pygame interface."""
     try:
         import gui
-    except ImportError as exc:
+    except ImportError:
         print("Error: Could not import gui module.")
         print("Make sure gui.py exists and all GUI dependencies are installed.")
         sys.exit(1)

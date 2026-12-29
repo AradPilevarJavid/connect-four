@@ -1,0 +1,202 @@
+name: Checks and release
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.17.8
+      - run: ruff check src tests
+      - run: python -m unittest discover -s tests -v
+
+  desktop:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Install Linux system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run lint
+        working-directory: desktop
+      - run: npm test
+        working-directory: desktop
+      - run: npx --no-install playwright-core install --with-deps chromium
+        working-directory: desktop
+      - run: npm run test:ui
+        working-directory: desktop
+      - run: cargo fmt --check
+        working-directory: desktop/src-tauri
+      - run: cargo clippy --locked --all-targets -- -D warnings
+        working-directory: desktop/src-tauri
+      - run: cargo test --locked
+        working-directory: desktop/src-tauri
+
+  installers:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [python, desktop]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            name: linux-x64
+            target: x86_64-unknown-linux-gnu
+            bundles: deb,appimage
+          - runner: windows-2025
+            name: windows-x64
+            target: x86_64-pc-windows-msvc
+            bundles: nsis
+          - runner: macos-15
+            name: macos-universal
+            target: universal-apple-darwin
+            bundles: dmg
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Verify release version
+        working-directory: desktop
+        shell: bash
+        run: |
+          node --input-type=module - <<'JS'
+          import { readFileSync } from "node:fs";
+          const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+          const version = json("package.json").version;
+          const manifest = readFileSync("src-tauri/Cargo.toml", "utf8");
+          const cargo = manifest.match(/^version\s*=\s*"([^"]+)"/m)?.[1];
+          if (process.env.GITHUB_REF_NAME !== `v${version}` ||
+              json("src-tauri/tauri.conf.json").version !== version || cargo !== version) {
+            throw new Error("The tag, npm package, Tauri config, and Cargo manifest versions must match.");
+          }
+          JS
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+          key: ${{ matrix.target }}
+      - name: Install Linux packaging dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libfuse2t64
+      - name: Install both macOS Rust targets
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: npm ci
+        working-directory: desktop
+      - name: Build native installers
+        working-directory: desktop
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ runner.os == 'macOS' && '-' || '' }}
+        run: npm run tauri build -- --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} -- --locked
+      - name: Stage installers
+        shell: bash
+        run: |
+          mkdir release-assets
+          bundle="desktop/src-tauri/target/${{ matrix.target }}/release/bundle"
+          shopt -s nullglob
+          case "${{ matrix.name }}" in
+            linux-x64)
+              deb=("$bundle"/deb/*.deb)
+              appimage=("$bundle"/appimage/*.AppImage)
+              test "${#deb[@]}" -eq 1
+              test "${#appimage[@]}" -eq 1
+              cp -- "${deb[@]}" "${appimage[@]}" release-assets/
+              ;;
+            windows-x64)
+              windows=("$bundle"/nsis/*-setup.exe)
+              test "${#windows[@]}" -eq 1
+              cp -- "${windows[@]}" release-assets/
+              ;;
+            macos-universal)
+              macos=("$bundle"/dmg/*.dmg)
+              test "${#macos[@]}" -eq 1
+              cp -- "${macos[@]}" release-assets/
+              ;;
+          esac
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.name }}
+          if-no-files-found: error
+          path: release-assets/*
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: installers
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          path: installers
+      - name: Collect installers and compute SHA-256 checksums
+        shell: bash
+        run: |
+          mkdir release-assets
+          shopt -s nullglob
+          deb=(installers/linux-x64/*.deb)
+          appimage=(installers/linux-x64/*.AppImage)
+          windows=(installers/windows-x64/*-setup.exe)
+          macos=(installers/macos-universal/*.dmg)
+          for count in "${#deb[@]}" "${#appimage[@]}" "${#windows[@]}" "${#macos[@]}"; do
+            test "$count" -eq 1
+          done
+          cp -- "${deb[@]}" "${appimage[@]}" "${windows[@]}" "${macos[@]}" release-assets/
+          cd release-assets
+          sha256sum -- * > SHA256SUMS
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          notes="docs/releases/${GITHUB_REF_NAME}.md"
+          if [[ -f "$notes" ]]; then
+            gh release create "$GITHUB_REF_NAME" release-assets/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$notes"
+          else
+            gh release create "$GITHUB_REF_NAME" release-assets/* --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+          fi

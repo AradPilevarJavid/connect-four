@@ -31,6 +31,18 @@
     "active": true,
     "targets": "all",
     "category": "Game",
+    "license": "MIT",
+    "licenseFile": "../../LICENSE",
+    "resources": {
+      "../../LICENSE": "licenses/Connect-Four.txt",
+      "../node_modules/@fontsource-variable/jetbrains-mono/LICENSE": "licenses/JetBrains-Mono.txt",
+      "../node_modules/@fontsource-variable/space-grotesk/LICENSE": "licenses/Space-Grotesk.txt",
+      "../node_modules/@tauri-apps/api/LICENSE-MIT": "licenses/Tauri-API-MIT.txt",
+      "../node_modules/@tauri-apps/api/LICENSE-APACHE-2.0": "licenses/Tauri-API-Apache-2.0.txt",
+      "../node_modules/react/LICENSE": "licenses/React.txt",
+      "../node_modules/react-dom/LICENSE": "licenses/React-DOM.txt",
+      "../node_modules/scheduler/LICENSE": "licenses/Scheduler.txt"
+    },
     "icon": [
       "icons/icon.png",
       "icons/16x16.png",
