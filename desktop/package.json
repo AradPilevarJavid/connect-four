@@ -14,7 +14,8 @@
     "screenshot": "npm run build && node scripts/screenshot.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "benchmark": "vite build --ssr scripts/benchmark.mjs --outDir .benchmark --emptyOutDir >&2 && node .benchmark/benchmark.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "preview:gif": "npm run build && node scripts/capture-gameplay.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.8",

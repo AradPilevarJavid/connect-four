@@ -1,0 +1,85 @@
+{
+  "config": {
+    "seed": 2026,
+    "pairs": 12,
+    "budgetMs": 15,
+    "depth": 5,
+    "iterations": 1500
+  },
+  "environment": {
+    "node": "v26.15.1",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H"
+  },
+  "results": {
+    "fixedWork": {
+      "minimax": {
+        "wins": 12,
+        "losses": 10,
+        "draws": 2,
+        "winRate": 0.5,
+        "lossRate": 0.4166666666666667,
+        "drawRate": 0.08333333333333333,
+        "decisions": 323,
+        "medianMs": 0.9949320000000625,
+        "p95Ms": 2.9963339999999334,
+        "meanNodes": 1136.173374613003,
+        "memory": {
+          "baselineRssKiB": 57848,
+          "peakRssKiB": 70708
+        }
+      },
+      "mcts": {
+        "wins": 10,
+        "losses": 12,
+        "draws": 2,
+        "winRate": 0.4166666666666667,
+        "lossRate": 0.5,
+        "drawRate": 0.08333333333333333,
+        "decisions": 321,
+        "medianMs": 2.7090949999999907,
+        "p95Ms": 4.745182,
+        "meanNodes": 15220.43925233645,
+        "memory": {
+          "baselineRssKiB": 57924,
+          "peakRssKiB": 93032
+        }
+      }
+    },
+    "equalTime": {
+      "minimax": {
+        "wins": 10,
+        "losses": 12,
+        "draws": 2,
+        "winRate": 0.4166666666666667,
+        "lossRate": 0.5,
+        "drawRate": 0.08333333333333333,
+        "decisions": 362,
+        "medianMs": 15.02520100000038,
+        "p95Ms": 15.065820000000713,
+        "meanNodes": 22987.116022099446,
+        "memory": {
+          "baselineRssKiB": 57504,
+          "peakRssKiB": 71808
+        }
+      },
+      "mcts": {
+        "wins": 12,
+        "losses": 10,
+        "draws": 2,
+        "winRate": 0.5,
+        "lossRate": 0.4166666666666667,
+        "drawRate": 0.08333333333333333,
+        "decisions": 364,
+        "medianMs": 15.007014999999683,
+        "p95Ms": 15.027307999998811,
+        "meanNodes": 110811.11813186813,
+        "memory": {
+          "baselineRssKiB": 58160,
+          "peakRssKiB": 126348
+        }
+      }
+    }
+  }
+}
