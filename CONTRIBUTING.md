@@ -23,4 +23,4 @@ To refresh the README GIF, install FFmpeg and run `npm run preview:gif` from `de
 
 Keep the version in `desktop/package.json`, `desktop/package-lock.json`, `desktop/src-tauri/Cargo.toml`, `desktop/src-tauri/Cargo.lock`, and `desktop/src-tauri/tauri.conf.json` aligned. Update `CHANGELOG.md` and add a matching note in `docs/releases/`.
 
-A pushed `vX.Y.Z` tag runs the checks and builds Linux, Windows, and macOS installers from the tagged commit. The publish job validates that all expected installers are present, creates `SHA256SUMS`, and uploads the release. Verify the signed or unsigned installation experience on each platform before announcing a release.
+A pushed `vX.Y.Z` tag runs the checks and builds Debian, Fedora, AppImage, Windows, and macOS installers from the tagged commit. The publish job validates that all expected installers are present, creates `SHA256SUMS`, and uploads the release. Verify the signed or unsigned installation experience on each platform before announcing a release.

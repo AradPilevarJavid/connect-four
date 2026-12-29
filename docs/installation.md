@@ -7,7 +7,8 @@ Download the installer for your platform and `SHA256SUMS` from [GitHub Releases]
 | Platform | Setup |
 | --- | --- |
 | Debian-based Linux, x86-64 | Run `sudo apt install ./com.connectfour.desktop_1.0.0_amd64.deb` from the download directory. The package uses the system GTK 3 and WebKitGTK 4.1 libraries. |
-| Linux AppImage, x86-64 | Run `chmod +x com.connectfour.desktop_1.0.0_amd64.AppImage`, then open it. If FUSE is unavailable, try passing `--appimage-extract-and-run`. |
+| Fedora, x86-64 | Run `sudo dnf install ./com.connectfour.desktop-1.0.0-1.x86_64.rpm` from the download directory. |
+| Arch and other Linux distributions, x86-64 | Run `chmod +x com.connectfour.desktop_1.0.0_amd64.AppImage`, then open it. If FUSE is unavailable, try passing `--appimage-extract-and-run`. |
 | Windows, x86-64 | Run the NSIS `-setup.exe` installer. The app requires Microsoft Edge WebView2. |
 | macOS, Intel or Apple Silicon | Open the universal `.dmg` and drag Connect Four to Applications. Release builds use ad-hoc signing and may require approval in Privacy & Security. Windows installers are unsigned and may show a SmartScreen prompt. |
 

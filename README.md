@@ -12,7 +12,7 @@ Choose an installer and its `SHA256SUMS` file from the [Releases page](https://g
 
 | Platform | Installer |
 | --- | --- |
-| Linux x86-64 | `.deb` for Debian-based distributions or `.AppImage` |
+| Linux x86-64 | `.deb` for Debian and Ubuntu, `.rpm` for Fedora, or `.AppImage` for Arch and other distributions |
 | Windows x86-64 | `-setup.exe` |
 | macOS Intel and Apple Silicon | Universal `.dmg` |
 
