@@ -58,23 +58,46 @@ A classic Connect Four game with an elegant Tauri desktop interface, a terminal 
 │   ├── tui.py                # Terminal interface
 │   ├── gui.py                # Legacy Pygame interface
 │   └── main.py               # Unified launcher
+├── Makefile                  # One-command setup, run, test, and build targets
 ├── LICENSE
-└── requirements.txt          # Empty (Pygame is optional and installed separately)
+└── requirements.txt          # Python dependencies (Pygame for the legacy GUI)
 ```
 
 ---
 
 ## Getting Started
 
-### Desktop GUI (Tauri) – recommended
+### One-command setup (Make)
 
-Prerequisites:
+From the repository root, install dependencies and launch the desktop app:
 
+```bash
+make
+```
+
+`make` creates a local Python virtual environment (`venv/`), installs Python, npm, and Rust dependencies using the configured mirrors with fallbacks, and starts the default `gui` mode. Other useful targets:
+
+```bash
+make tui             # launch the terminal UI
+make pygame          # launch the legacy Pygame GUI
+make run MODE=tui    # launch any mode
+make test            # run TypeScript, Rust, and Python checks
+make build           # build a release desktop app
+make clean           # remove venv and frontend build output
+```
+
+Prerequisites for the desktop GUI:
+
+- Python 3 with `venv` and `pip`
 - Node.js 20+ and npm
 - Rust toolchain (`rustup`, `cargo`)
 - Tauri system dependencies for your OS (on Linux: WebKitGTK 4.1, GTK 3, and related build packages)
 
-Run the desktop app:
+Rust uses the default Cargo configuration first and only passes per-command `--config` mirror fallbacks if needed, without modifying `~/.cargo/config.toml`.
+
+### Desktop GUI (Tauri) – manual
+
+Run the desktop app directly:
 
 ```bash
 cd desktop
@@ -107,12 +130,13 @@ python main.py --mode tui
 
 ### Legacy Pygame GUI
 
-Install Pygame first (it is not listed in `requirements.txt`):
+Pygame is listed in `requirements.txt`. Use `make pygame`, or install manually:
 
 ```bash
-pip install pygame
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt
 cd src
-python main.py --mode pygame
+../venv/bin/python main.py --mode pygame
 ```
 
 Omit `--mode` to get an interactive menu with all three interfaces.
