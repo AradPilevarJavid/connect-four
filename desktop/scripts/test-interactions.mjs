@@ -235,6 +235,20 @@ try {
   assert.deepEqual(state.activeButtons, [3]);
   assert.equal(state.ghost, 3);
 
+  await page.keyboard.press("Escape");
+  await page.getByText("AI settings", { exact: true }).click();
+  await page.getByRole("group", { name: "Computer 1" }).getByLabel("Difficulty").selectOption("easy");
+  await page.getByRole("group", { name: "Computer 2" }).getByLabel("Difficulty").selectOption("easy");
+  await page.getByTestId("mode-ai-vs-ai").click();
+  await page.waitForFunction(
+    () => document.querySelectorAll(".cell .disc:not(.ghost)").length >= 2,
+  );
+  await page.getByTestId("player-card-0").getByText("MCTS · easy").waitFor();
+  await page.getByTestId("player-card-1").getByText("Minimax · easy").waitFor();
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByTestId("continue-game").click();
+  await page.getByTestId("player-card-0").getByText("MCTS · easy").waitFor();
+
   console.log("UI interaction tests passed.");
 } catch (error) {
   if (serverLog.trim()) console.error(serverLog);

@@ -1,3 +1,4 @@
+import { DEFAULT_AI } from "../game/search";
 import { STARTING_TIME } from "../game/engine";
 import type { MatchResult, PlayerState } from "../game/types";
 
@@ -23,6 +24,7 @@ export default function PlayerCard({
   thinking,
   result,
 }: PlayerCardProps) {
+  const ai = player.ai ?? DEFAULT_AI;
   const isWinner = result?.kind === "win" && result.symbol === player.symbol;
   const percent = Math.max(0, Math.min(100, (player.time_left / STARTING_TIME) * 100));
   const lowTime = player.time_left <= 10;
@@ -58,7 +60,7 @@ export default function PlayerCard({
             {player.is_computer ? (
               <>
                 <span className="ai-chip">AI</span>
-                Minimax depth 8
+                {ai.algorithm === "mcts" ? "MCTS" : "Minimax"} · {ai.difficulty}
               </>
             ) : (
               "Human player"

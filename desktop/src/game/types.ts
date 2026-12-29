@@ -1,11 +1,18 @@
 export type Mark = "X" | "O";
 export type Cell = " " | Mark;
-export type GameMode = "two-player" | "computer";
+export type GameMode = "two-player" | "computer" | "ai-vs-ai";
+
+export interface AiSettings {
+  algorithm: "minimax" | "mcts";
+  difficulty: "easy" | "normal" | "hard";
+  seed?: number;
+}
 
 export interface PlayerState {
   name: string;
   symbol: Mark;
   is_computer: boolean;
+  ai?: AiSettings;
   time_left: number;
 }
 

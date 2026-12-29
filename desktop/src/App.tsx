@@ -4,7 +4,6 @@ import GameOverModal from "./components/GameOverModal";
 import MenuScreen from "./components/MenuScreen";
 import PlayerCard from "./components/PlayerCard";
 import { HomeIcon, SaveIcon } from "./components/Icons";
-import { findBestMove } from "./game/ai";
 import {
   checkWinner,
   cloneBoard,
@@ -16,7 +15,7 @@ import {
   serializeGame,
 } from "./game/engine";
 import { hasSavedGame, readSavedGame, writeSavedGame } from "./game/save";
-import type { Coord, GameMode, GameState, MatchResult } from "./game/types";
+import type { AiSettings, Coord, GameMode, GameState, MatchResult } from "./game/types";
 
 type Screen = "menu" | "playing";
 
@@ -43,7 +42,6 @@ export default function App() {
   const resultRef = useRef<MatchResult | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const toastSeqRef = useRef(0);
-  const aiRequestRef = useRef(0);
 
   const showToast = useCallback((message: string, tone: "info" | "error" = "info") => {
     const id = ++toastSeqRef.current;
@@ -125,8 +123,8 @@ export default function App() {
     setSelectionSource(source);
   }, []);
 
-  const openGame = useCallback((mode: GameMode) => {
-    const fresh = createGame(mode);
+  const openGame = useCallback((mode: GameMode, settings?: readonly (AiSettings | undefined)[]) => {
+    const fresh = createGame(mode, undefined, undefined, settings);
     gameRef.current = fresh;
     resultRef.current = null;
     setGame(fresh);
@@ -158,14 +156,8 @@ export default function App() {
 
   const handleMenu = useCallback(async () => {
     const current = gameRef.current;
-    if (current && !resultRef.current) {
-      try {
-        await writeSavedGame(serializeGame(current));
-        setHasSave(true);
-      } catch {
-        // Leaving the game should never be blocked by a storage failure.
-      }
-    }
+    const snapshot = current && !resultRef.current ? serializeGame(current) : null;
+    setLoadingSave(Boolean(snapshot));
     gameRef.current = null;
     resultRef.current = null;
     setGame(null);
@@ -173,12 +165,17 @@ export default function App() {
     setAiThinking(false);
     setLastMove(null);
     setScreen("menu");
-    try {
-      setHasSave(await hasSavedGame());
-    } catch {
-      setHasSave(false);
+    if (snapshot) {
+      try {
+        await writeSavedGame(snapshot);
+        setHasSave(true);
+      } catch {
+        showToast("Could not save the game.", "error");
+      } finally {
+        setLoadingSave(false);
+      }
     }
-  }, []);
+  }, [showToast]);
 
   const handleLoad = useCallback(async () => {
     setLoadingSave(true);
@@ -209,10 +206,10 @@ export default function App() {
   }, [commitResult, setActiveColumn, showToast]);
 
   const handleRestart = useCallback(() => {
-    const mode: GameMode = gameRef.current?.players.some((player) => player.is_computer)
-      ? "computer"
-      : "two-player";
-    openGame(mode);
+    const players = gameRef.current?.players ?? [];
+    const count = players.filter((player) => player.is_computer).length;
+    const mode = count === 2 ? "ai-vs-ai" : count === 1 ? "computer" : "two-player";
+    openGame(mode, players.map((player) => player.ai));
   }, [openGame]);
 
   const timerActive = screen === "playing" && game !== null && result === null;
@@ -258,64 +255,58 @@ export default function App() {
     return () => window.clearInterval(interval);
   }, [timerActive, commitResult]);
 
-  const occupiedCount = game
-    ? game.board.reduce((count, row) => count + row.filter((cell) => cell !== " ").length, 0)
-    : 0;
-  const aiTurnKey =
-    screen === "playing" &&
-    game &&
-    !result &&
-    game.players[game.current_player_index]?.is_computer
-      ? `${game.current_player_index}:${occupiedCount}:${game.rows}x${game.cols}`
-      : null;
+  const aiBoard = screen === "playing" && game && !result &&
+    game.players[game.current_player_index].is_computer ? game.board : null;
 
   useEffect(() => {
-    if (!aiTurnKey) return;
+    if (!aiBoard) return;
     const current = gameRef.current;
-    if (!current || resultRef.current) return;
-    const index = current.current_player_index;
-    const player = current.players[index];
-    if (!player.is_computer) return;
-
+    if (!current || current.board !== aiBoard || resultRef.current) return;
+    const player = current.players[current.current_player_index];
+    let worker: Worker | undefined;
+    let timer: number | undefined;
+    let settled = false;
+    const started = performance.now();
     setAiThinking(true);
-    const requestId = ++aiRequestRef.current;
-    const worker = new Worker(new URL("./game/ai.worker.ts", import.meta.url), {
-      type: "module",
-    });
 
-    worker.onmessage = (event: MessageEvent<{ id: number; col: number }>) => {
-      if (event.data.id !== requestId || resultRef.current) return;
-      const active = gameRef.current;
-      if (!active || active.current_player_index !== index) return;
-      setAiThinking(false);
-      applyMoveRef.current(event.data.col, true);
+    const finish = (col: number) => {
+      if (settled || gameRef.current?.board !== aiBoard || resultRef.current) return;
+      settled = true;
+      worker?.terminate();
+      if (!isValidMove(aiBoard, col)) {
+        showToast("AI search failed. Playing an available column.", "error");
+        col = aiBoard[0].findIndex((cell) => cell === " ");
+      }
+      // Let the preceding disc finish dropping before the next computer move.
+      timer = window.setTimeout(() => {
+        if (gameRef.current?.board !== aiBoard || resultRef.current) return;
+        setAiThinking(false);
+        applyMoveRef.current(col, true);
+      }, Math.max(0, 400 - (performance.now() - started)));
     };
 
-    worker.onerror = () => {
-      if (requestId !== aiRequestRef.current || resultRef.current) return;
-      const active = gameRef.current;
-      if (!active) return;
-      setAiThinking(false);
-      const fallback = findBestMove(active, active.players[index].symbol, {
-        depth: 3,
-        timeLimitMs: 600,
+    try {
+      worker = new Worker(new URL("./game/ai.worker.ts", import.meta.url), { type: "module" });
+      worker.onmessage = (event: MessageEvent<{ col: number }>) => finish(event.data.col);
+      worker.onerror = () => finish(-1);
+      worker.onmessageerror = () => finish(-1);
+      worker.postMessage({
+        rows: current.rows,
+        cols: current.cols,
+        board: aiBoard,
+        symbol: player.symbol,
+        settings: player.ai,
       });
-      applyMoveRef.current(fallback, true);
-    };
-
-    worker.postMessage({
-      id: requestId,
-      rows: current.rows,
-      cols: current.cols,
-      board: current.board,
-      symbol: player.symbol,
-      depth: 8,
-    });
+    } catch {
+      finish(-1);
+    }
 
     return () => {
-      worker.terminate();
+      settled = true;
+      clearTimeout(timer);
+      worker?.terminate();
     };
-  }, [aiTurnKey]);
+  }, [aiBoard, showToast]);
 
   const isHumanTurn = Boolean(
     game &&
@@ -387,7 +378,7 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [screen, isHumanTurn, handleMenu, handleSave, setActiveColumn]);
 
-  const hasComputer = game?.players.some((player) => player.is_computer) ?? false;
+  const computerCount = game?.players.filter((player) => player.is_computer).length ?? 0;
 
   return (
     <div className="app">
@@ -423,7 +414,7 @@ export default function App() {
               <div className="brand-name">
                 Connect <span>Four</span>
               </div>
-              <div className="mode-pill">{hasComputer ? "Vs Computer" : "Local Match"}</div>
+              <div className="mode-pill">{["Local Match", "Vs Computer", "AI vs AI"][computerCount]}</div>
             </div>
             <div className="top-actions">
               <button
@@ -490,7 +481,7 @@ export default function App() {
               <kbd>Enter</kbd> drop disc
             </span>
             <span>
-              <kbd>1</kbd>–<kbd>7</kbd> quick drop
+              <kbd>1</kbd>–<kbd>{Math.min(game.cols, 9)}</kbd> quick drop
             </span>
             <span>
               <kbd>S</kbd> save game

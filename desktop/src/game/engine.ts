@@ -1,4 +1,4 @@
-import type { Cell, Coord, GameMode, GameState, Mark, PlayerState, SavedGame } from "./types";
+import type { AiSettings, Cell, Coord, GameMode, GameState, Mark, PlayerState, SavedGame } from "./types";
 
 export const DEFAULT_ROWS = 6;
 export const DEFAULT_COLS = 7;
@@ -22,17 +22,16 @@ export function createGame(
   mode: GameMode,
   rows: number = DEFAULT_ROWS,
   cols: number = DEFAULT_COLS,
+  settings: readonly (AiSettings | undefined)[] = [],
 ): GameState {
-  const players: PlayerState[] =
-    mode === "computer"
-      ? [
-          { name: "You", symbol: "X", is_computer: false, time_left: STARTING_TIME },
-          { name: "Computer", symbol: "O", is_computer: true, time_left: STARTING_TIME },
-        ]
-      : [
-          { name: "Player 1", symbol: "X", is_computer: false, time_left: STARTING_TIME },
-          { name: "Player 2", symbol: "O", is_computer: false, time_left: STARTING_TIME },
-        ];
+  const players = (["X", "O"] as const).map((symbol, index): PlayerState => {
+    const isComputer = mode === "ai-vs-ai" || (mode === "computer" && index === 1);
+    const name = mode === "ai-vs-ai" ? `Computer ${index + 1}`
+      : mode === "computer" ? (isComputer ? "Computer" : "You")
+      : `Player ${index + 1}`;
+    const ai = isComputer ? settings[index] : undefined;
+    return { name, symbol, is_computer: isComputer, time_left: STARTING_TIME, ...(ai && { ai }) };
+  });
 
   return {
     rows,
@@ -158,6 +157,16 @@ function assertInteger(value: unknown, name: string, min: number, max: number): 
   return value;
 }
 
+function parseAi(value: unknown): AiSettings | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { algorithm, difficulty, seed } = value as Record<string, unknown>;
+  if (algorithm !== "minimax" && algorithm !== "mcts") return undefined;
+  if (difficulty !== "easy" && difficulty !== "normal" && difficulty !== "hard") return undefined;
+  return typeof seed === "number" && Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff
+    ? { algorithm, difficulty, seed }
+    : { algorithm, difficulty };
+}
+
 export function parseSave(input: string | unknown): GameState {
   let data: unknown = input;
   if (typeof input === "string") {
@@ -205,11 +214,13 @@ export function parseSave(input: string | unknown): GameState {
     const timeLeft = typeof p.time_left === "number" && Number.isFinite(p.time_left)
       ? Math.max(0, p.time_left)
       : STARTING_TIME;
+    const ai = p.is_computer ? parseAi(p.ai) : undefined;
     return {
       name: p.name,
       symbol: p.symbol,
       is_computer: Boolean(p.is_computer),
       time_left: timeLeft,
+      ...(ai && { ai }),
     };
   });
 

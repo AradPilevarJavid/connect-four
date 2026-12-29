@@ -1,22 +1,19 @@
 /// <reference lib="webworker" />
 
-import { findBestMove } from "./ai";
-import type { Cell, Mark } from "./types";
+import { DEFAULT_AI, searchMove } from "./search";
+import type { AiSettings, Cell, Mark } from "./types";
 
 interface AiRequest {
-  id: number;
   rows: number;
   cols: number;
   board: Cell[][];
   symbol: Mark;
-  depth?: number;
+  settings?: AiSettings;
 }
 
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
 
 ctx.onmessage = (event: MessageEvent<AiRequest>) => {
-  const { id, rows, cols, board, symbol, depth } = event.data;
-  const started = Date.now();
-  const col = findBestMove({ rows, cols, board }, symbol, { depth: depth ?? 8 });
-  ctx.postMessage({ id, col, elapsedMs: Date.now() - started });
+  const { rows, cols, board, symbol, settings = DEFAULT_AI } = event.data;
+  ctx.postMessage(searchMove({ rows, cols, board }, symbol, settings));
 };

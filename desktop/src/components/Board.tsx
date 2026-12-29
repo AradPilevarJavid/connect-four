@@ -126,7 +126,7 @@ export default function Board({
                 data-testid={`column-${col}`}
                 data-col={col}
                 aria-label={`Drop in column ${col + 1}`}
-                aria-pressed={col === activeCol}
+                aria-disabled={!isHumanTurn || !valid}
                 tabIndex={col === activeCol ? 0 : -1}
                 onClick={() => onDrop(col)}
                 onPointerEnter={() => onActiveColChange(col, "pointer")}

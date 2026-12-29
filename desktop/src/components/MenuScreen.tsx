@@ -1,10 +1,12 @@
-import type { GameMode } from "../game/types";
+import { useState } from "react";
+import { DEFAULT_AI } from "../game/search";
+import type { AiSettings, GameMode } from "../game/types";
 import { CpuIcon, FolderIcon, SparkIcon, UsersIcon } from "./Icons";
 
 interface MenuScreenProps {
   hasSave: boolean;
   loadingSave: boolean;
-  onStart: (mode: GameMode) => void;
+  onStart: (mode: GameMode, settings?: readonly AiSettings[]) => void;
   onContinue: () => void;
 }
 
@@ -14,6 +16,8 @@ export default function MenuScreen({
   onStart,
   onContinue,
 }: MenuScreenProps) {
+  const [first, setFirst] = useState<AiSettings>({ algorithm: "mcts", difficulty: "normal" });
+  const [second, setSecond] = useState<AiSettings>(DEFAULT_AI);
   return (
     <div className="menu-screen">
       <div className="menu-card">
@@ -33,6 +37,7 @@ export default function MenuScreen({
             type="button"
             className="mode-card"
             data-testid="mode-two-player"
+            disabled={loadingSave}
             onClick={() => onStart("two-player")}
           >
             <span className="mode-icon mode-icon-coral">
@@ -48,17 +53,41 @@ export default function MenuScreen({
             type="button"
             className="mode-card"
             data-testid="mode-computer"
-            onClick={() => onStart("computer")}
+            disabled={loadingSave}
+            onClick={() => onStart("computer", [first, second])}
           >
             <span className="mode-icon mode-icon-cyan">
               <CpuIcon width={22} height={22} />
             </span>
             <span className="mode-copy">
               <strong>Play vs Computer</strong>
-              <small>Minimax AI with alpha-beta</small>
+              <small>Human vs computer 2</small>
+            </span>
+          </button>
+          <button
+            type="button"
+            className="mode-card"
+            data-testid="mode-ai-vs-ai"
+            disabled={loadingSave}
+            onClick={() => onStart("ai-vs-ai", [first, second])}
+          >
+            <span className="mode-icon mode-icon-cyan">
+              <CpuIcon width={22} height={22} />
+            </span>
+            <span className="mode-copy">
+              <strong>AI vs AI</strong>
+              <small>Computer 1 vs computer 2</small>
             </span>
           </button>
         </div>
+
+        <details className="ai-settings">
+          <summary>AI settings</summary>
+          <div className="ai-settings-grid">
+            <AiControls label="Computer 1" value={first} onChange={setFirst} />
+            <AiControls label="Computer 2" value={second} onChange={setSecond} />
+          </div>
+        </details>
 
         <button
           type="button"
@@ -85,5 +114,35 @@ export default function MenuScreen({
         </div>
       </div>
     </div>
+  );
+}
+
+
+function AiControls({ label, value, onChange }: {
+  label: string;
+  value: AiSettings;
+  onChange: (value: AiSettings) => void;
+}) {
+  return (
+    <fieldset>
+      <legend>{label}</legend>
+      <label>
+        Algorithm
+        <select value={value.algorithm} onChange={(event) =>
+          onChange({ ...value, algorithm: event.target.value as AiSettings["algorithm"] })}>
+          <option value="minimax">Minimax</option>
+          <option value="mcts">Monte Carlo Tree Search</option>
+        </select>
+      </label>
+      <label>
+        Difficulty
+        <select value={value.difficulty} onChange={(event) =>
+          onChange({ ...value, difficulty: event.target.value as AiSettings["difficulty"] })}>
+          <option value="easy">Easy</option>
+          <option value="normal">Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+    </fieldset>
   );
 }

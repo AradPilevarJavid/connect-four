@@ -1,7 +1,7 @@
 import type { Cell, Mark } from "./types";
 import { otherMark } from "./engine";
 
-interface SearchBoard {
+export interface SearchBoard {
   board: Cell[][];
   rows: number;
   cols: number;
@@ -9,7 +9,7 @@ interface SearchBoard {
 
 const WIN_SCORE = 1_000_000;
 
-function hasLine(board: Cell[][], row: number, col: number, symbol: Mark): boolean {
+export function hasLine(board: Cell[][], row: number, col: number, symbol: Mark): boolean {
   const rows = board.length;
   const cols = board[0].length;
   const directions: Array<[number, number]> = [
@@ -106,19 +106,29 @@ export interface AiOptions {
   timeLimitMs?: number;
 }
 
-export function findBestMove(
+export interface SearchResult {
+  col: number;
+  nodes: number;
+}
+
+export function findBestMove(game: SearchBoard, symbol: Mark, options?: AiOptions): number {
+  return searchMinimax(game, symbol, options).col;
+}
+
+export function searchMinimax(
   game: SearchBoard,
   symbol: Mark,
   options: AiOptions = {},
-): number {
+): SearchResult {
   const maxDepth = options.depth ?? 8;
   const timeLimitMs = options.timeLimitMs ?? 2800;
   const board = game.board.map((row) => row.slice());
   const cols = game.cols;
   const order = orderedColumns(cols);
-  const deadline = Date.now() + timeLimitMs;
+  const deadline = performance.now() + timeLimitMs;
   let nodes = 0;
   let aborted = false;
+  let nextClockCheck = 64;
 
   const validMoves = () => {
     const moves: number[] = [];
@@ -129,28 +139,28 @@ export function findBestMove(
   };
 
   const initialMoves = validMoves();
-  if (initialMoves.length === 0) return -1;
+  if (initialMoves.length === 0) return { col: -1, nodes };
 
   const checkTime = () => {
-    nodes += 1;
-    if ((nodes & 1023) === 0 && Date.now() > deadline) aborted = true;
+    if (nodes >= nextClockCheck && performance.now() >= deadline) aborted = true;
+    if (nodes >= nextClockCheck) nextClockCheck = nodes + 64;
     return aborted;
   };
 
   let bestCol = initialMoves[0];
 
   const search = (depth: number, alpha: number, beta: number, maximizing: boolean): number => {
-    if (checkTime()) return evaluateBoard(board, symbol);
-    if (depth === 0) return evaluateBoard(board, symbol);
-
+    if (checkTime()) return 0;
     const moves = validMoves();
-    if (moves.length === 0) return evaluateBoard(board, symbol);
+    if (moves.length === 0) return 0;
+    if (depth === 0) return evaluateBoard(board, symbol);
 
     if (maximizing) {
       let value = -Infinity;
       for (const col of moves) {
         const row = dropForSearch(board, col, symbol);
         if (row === null) continue;
+        nodes += 1;
         if (hasLine(board, row, col, symbol)) {
           board[row][col] = " ";
           return WIN_SCORE + depth;
@@ -169,6 +179,7 @@ export function findBestMove(
     for (const col of moves) {
       const row = dropForSearch(board, col, opp);
       if (row === null) continue;
+      nodes += 1;
       if (hasLine(board, row, col, opp)) {
         board[row][col] = " ";
         return -WIN_SCORE - depth;
@@ -183,6 +194,7 @@ export function findBestMove(
   };
 
   for (let depth = 1; depth <= maxDepth; depth += 1) {
+    if (performance.now() >= deadline) break;
     const rootMoves = validMoves();
     if (rootMoves.length === 0) break;
     if (bestCol >= 0 && rootMoves.includes(bestCol)) {
@@ -198,6 +210,7 @@ export function findBestMove(
     for (const col of rootMoves) {
       const row = dropForSearch(board, col, symbol);
       if (row === null) continue;
+      nodes += 1;
       let score: number;
       if (hasLine(board, row, col, symbol)) {
         score = WIN_SCORE + depth;
@@ -205,7 +218,7 @@ export function findBestMove(
         score = search(depth - 1, alpha, Infinity, false);
       }
       board[row][col] = " ";
-      if (aborted) {
+      if (aborted || performance.now() >= deadline) {
         completed = false;
         break;
       }
@@ -220,5 +233,5 @@ export function findBestMove(
     bestCol = depthBest;
   }
 
-  return bestCol;
+  return { col: bestCol, nodes };
 }
